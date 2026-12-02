@@ -1,0 +1,37 @@
+{
+  "seed": 42,
+  "tickets": 100,
+  "documents": 8,
+  "linked": 97,
+  "unlinked": 3,
+  "comments": 100,
+  "as_of_date": "2026-11-27",
+  "statuses": {
+    "closed": 21,
+    "in_progress": 18,
+    "open": 14,
+    "resolved": 47
+  },
+  "created_from": "2026-10-29T00:00:00Z",
+  "created_before": "2026-11-28T00:00:00Z",
+  "last_30_days_by_category": [
+    {
+      "category": "access",
+      "created": 6,
+      "completed": 4,
+      "resolution_seconds": 548400
+    },
+    {
+      "category": "git",
+      "created": 12,
+      "completed": 10,
+      "resolution_seconds": 1059540
+    },
+    {
+      "category": "ssh",
+      "created": 10,
+      "completed": 5,
+      "resolution_seconds": 648540
+    }
+  ]
+}

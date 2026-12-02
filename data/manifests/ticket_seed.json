@@ -1,0 +1,16 @@
+{
+  "as_of_date": "2026-11-27",
+  "comments": 100,
+  "corpus_sha256": "2f15380888b7a9e302fd4dbebd2778e8b4e5937a3fe4683ea3b1f13b4af25387",
+  "documents": 8,
+  "generator_version": 1,
+  "linked_tickets": 97,
+  "rows_sha256": "b74a2d3af55723988ca998f2a498d39f13de4e7a9f0bc35561e22ca18975587d",
+  "schema_version": 1,
+  "seed": 42,
+  "templates": 10,
+  "templates_sha256": "ea5c3678dfafb9dc8848f5310aca1988e87fb9b9135ace1c04d6523e8409f617",
+  "tickets": 100,
+  "timezone": "UTC",
+  "unlinked_tickets": 3
+}

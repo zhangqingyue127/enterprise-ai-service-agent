@@ -1,0 +1,5 @@
+Synthetic checklist for the fictional Cedar service desk.
+
+Before handing a change to a reviewer, note the working branch and the target branch. Record whether the latest local change is already committed. Use the same branch names in the handoff and in the review request.
+
+If a file is missing from the review, check the list of changed files for the recorded commit. A file that exists only in a working directory cannot appear in that commit. Give the reviewer the commit identifier and the path they should inspect.

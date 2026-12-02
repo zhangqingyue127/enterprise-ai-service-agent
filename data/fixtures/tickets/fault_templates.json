@@ -1,0 +1,92 @@
+[
+  {
+    "id": "remote-name",
+    "category": "git",
+    "title": "A second remote cannot use the name origin",
+    "description": "I tried to add a mirror as origin. The clone already uses that name for its upstream repository.",
+    "resolution": "Kept the existing remote and added the mirror under a different name.",
+    "doc_id": "ghdocs-managing-remote-repositories",
+    "source_quote": "This error means that the remote name you want to use already exists. To solve this, either use a different remote name, or rename the original remote."
+  },
+  {
+    "id": "sso-key",
+    "category": "access",
+    "title": "SSH works for personal projects but fails for the organization",
+    "description": "My authentication key works for my personal repository. I have repository access, but the organization uses SAML single sign-on and the key has not been authorized there.",
+    "resolution": "Authorized the existing SSH key for the organization that uses SAML single sign-on.",
+    "doc_id": "ghdocs-about-ssh",
+    "source_quote": "To use your SSH key with a repository owned by an organization that uses SAML single sign-on, you must authorize the key."
+  },
+  {
+    "id": "missing-key",
+    "category": "ssh",
+    "title": "Fresh workspace has no SSH key pair",
+    "description": "I listed the default SSH directory during setup and found no supported key pair. I need a key before I can register this machine.",
+    "resolution": "Generated a new SSH key pair after checking the default key directory.",
+    "doc_id": "ghdocs-checking-for-existing-ssh-keys",
+    "source_quote": "If you don't have a supported public and private key pair, or don't wish to use any that are available, generate a new SSH key."
+  },
+  {
+    "id": "public-key-registration",
+    "category": "ssh",
+    "title": "New public key is missing from the account",
+    "description": "The workstation has an authentication key pair. The public key is still missing from the GitHub account and the GitHub CLI is already authenticated.",
+    "resolution": "Registered the public authentication key with the GitHub CLI using gh ssh-key add.",
+    "doc_id": "ghdocs-adding-a-new-ssh-key-to-your-github-account",
+    "source_quote": "To add an SSH key to your GitHub account, use the `ssh-key add` subcommand, specifying your public key."
+  },
+  {
+    "id": "ssh-identity",
+    "category": "ssh",
+    "title": "Unexpected username in the SSH test greeting",
+    "description": "The connection test succeeded, but I need to check whether the key selected the account I intended to use.",
+    "resolution": "Compared the full username in the success greeting with the intended username and identified the account used.",
+    "doc_id": "ghdocs-testing-your-ssh-connection",
+    "source_quote": "Verify that the resulting message contains your username."
+  },
+  {
+    "id": "elevated-git",
+    "category": "ssh",
+    "title": "Push fails only in an elevated terminal",
+    "description": "My key was created in my normal user session. Running the same Git push with sudo produces a public-key error.",
+    "resolution": "Repeated the Git operation as the ordinary user who owns the SSH key.",
+    "doc_id": "ghdocs-error-permission-denied-publickey",
+    "source_quote": "You should not be using the `sudo` command or elevated privileges, such as administrator permissions, with Git."
+  },
+  {
+    "id": "https-password",
+    "category": "access",
+    "title": "Account password rejected when cloning over HTTPS",
+    "description": "I can open the repository in a browser. The HTTPS clone prompts for credentials and rejects the account password.",
+    "resolution": "Authenticated the HTTPS clone with a personal access token in place of the account password.",
+    "doc_id": "ghdocs-troubleshooting-cloning-errors",
+    "source_quote": "you must authenticate with a personal access token instead of your password."
+  },
+  {
+    "id": "clone-url",
+    "category": "git",
+    "title": "Handwritten clone URL points to a missing repository",
+    "description": "The repository opens in my browser. A clone URL I typed from memory returns Repository not found.",
+    "resolution": "Copied the clone URL from the repository page and used it to clone the intended project.",
+    "doc_id": "ghdocs-troubleshooting-cloning-errors",
+    "source_quote": "when cloning, always copy and paste the clone URL from the repository's page."
+  },
+  {
+    "id": "remote-url",
+    "category": "git",
+    "title": "Existing remote still points to the old URL",
+    "description": "The repository has moved. Fetch uses the former URL because this clone still has the old origin configuration.",
+    "resolution": "Updated the URL for the existing origin with git remote set-url.",
+    "doc_id": "ghdocs-managing-remote-repositories",
+    "source_quote": "The `git remote set-url` command changes an existing remote repository URL."
+  },
+  {
+    "id": "complex-conflict",
+    "category": "git",
+    "title": "Pull request is blocked by a complex merge conflict",
+    "description": "A file was edited on one branch and deleted on the other. The conflict cannot be resolved in the pull request web editor.",
+    "resolution": "Resolved the conflicting change in a local clone and pushed the result to the pull request branch.",
+    "doc_id": "ghdocs-merge-conflicts",
+    "source_quote": "More complex conflicts must be resolved in a local clone and pushed back to the pull request branch."
+  }
+]

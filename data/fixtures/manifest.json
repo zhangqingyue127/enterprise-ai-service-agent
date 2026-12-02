@@ -1,0 +1,26 @@
+[
+  {
+    "filename": "repository-access.md",
+    "title": "Repository access handoff",
+    "category": "access",
+    "revision": "fixture-v1",
+    "content_sha256": "789700655216d0d35473dda2295df79da25fed9e38c5c574de65bddcaf60ea97",
+    "license": "Project-authored for local testing."
+  },
+  {
+    "filename": "python-interpreter.md",
+    "title": "Checking the active Python interpreter",
+    "category": "python_env",
+    "revision": "fixture-v1",
+    "content_sha256": "b0b106e9942febdf380eff8dbf16a6048824129253f903a058977fdfa5c62542",
+    "license": "Project-authored for local testing."
+  },
+  {
+    "filename": "git-review-handoff.txt",
+    "title": "Git review handoff",
+    "category": "git",
+    "revision": "fixture-v1",
+    "content_sha256": "be868c85e4eb78fac61012fb0243c2a1855c73594c906b60ac27246fe9ed2362",
+    "license": "Project-authored for local testing."
+  }
+]

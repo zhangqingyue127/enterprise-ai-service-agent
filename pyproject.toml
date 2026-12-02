@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enterprise-agent"
+version = "0.1.0"
+description = "An English-first developer service desk portfolio project"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2,<3",
+    "pydantic-settings>=2,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "setuptools>=77", "wheel"]
+retrieval = ["chromadb==1.5.9", "onnxruntime==1.32.0", "tokenizers==0.23.3", "numpy==2.4.6"]
+ui = ["streamlit==1.67.0"]
+graph = ["langgraph==1.2.24", "langgraph-checkpoint-sqlite==3.1.3", "filelock>=3.12,<5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"enterprise_agent.db" = ["*.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers -m 'not live and not network'"
+markers = [
+    "live: calls an actual LLM provider with explicit approval",
+    "network: needs an external network connection",
+]

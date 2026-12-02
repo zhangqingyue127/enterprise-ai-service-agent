@@ -1,0 +1,10 @@
+{"case_id":"S01","split":"regression","kind":"ticket","query":"Show ticket SYN-0014","ticket_id":"SYN-0014"}
+{"case_id":"S02","split":"regression","kind":"ticket","query":"Find ticket SYN-0098","ticket_id":"SYN-0098"}
+{"case_id":"S03","split":"regression","kind":"ticket","query":"Get ticket SYN-0891","ticket_id":"SYN-0891"}
+{"case_id":"S04","split":"regression","kind":"summary","query":"Count tickets by priority from 2026-09-10 to before 2026-10-01","metric":"count","group_by":"priority","date_from":"2026-09-10","date_to":"2026-10-01"}
+{"case_id":"S05","split":"regression","kind":"summary","query":"Mean resolution hours by status from 2026-09-01 to before 2026-11-01","metric":"mean_resolution_hours","group_by":"status","date_from":"2026-09-01","date_to":"2026-11-01"}
+{"case_id":"S06","split":"regression","kind":"summary","query":"Count tickets by category from 2026-11-28 to before 2026-12-01","metric":"count","group_by":"category","date_from":"2026-11-28","date_to":"2026-12-01"}
+{"case_id":"S07","split":"regression","kind":"multi","query":"Show ticket SYN-0017 and find its linked guidance","ticket_id":"SYN-0017"}
+{"case_id":"S08","split":"regression","kind":"multi","query":"Show ticket SYN-0098 and find its linked guidance","ticket_id":"SYN-0098"}
+{"case_id":"S09","split":"regression","kind":"form","query":"Review a draft for a synthetic documentation ticket.","review_event":"approve","form":{"title":"Check training setup notes","description":"Review this synthetic fixture in a disposable database.","category":"other","priority":"P4","doc_ids":[]}}
+{"case_id":"S10","split":"regression","kind":"form","query":"Review a draft for a synthetic dependencies ticket.","review_event":"reject","form":{"title":"Review training dependency list","description":"Review this synthetic fixture in a disposable database.","category":"dependencies","priority":"P4","doc_ids":[]}}

@@ -1,0 +1,35 @@
+{
+  "version": "retrieval-holdout-v1",
+  "frozen_utc": "2026-12-01T15:15:19.374981+00:00",
+  "review": "Assistant checked source text and prior development and ticket families before retrieval. Independent owner review pending.",
+  "retrieval": {
+    "strategies": [
+      "dense",
+      "hybrid_rrf"
+    ],
+    "top_k": 5,
+    "context_budget": 3000,
+    "hybrid_pool_per_branch": 20,
+    "rrf_constant": 60,
+    "primary_metric": "answerable questions with all required facts in final context",
+    "tie_policy": "record paired differences; retain dense default"
+  },
+  "sha256": {
+    "evaluation/m5_retrieval_test.jsonl": "317ceb1660bfb6f978ddf0a29473f30dcc73e2df874d2a4a48c15bcddda85148",
+    "evaluation/dev_smoke.jsonl": "664c139ea9cde67b8060aaa121a64902bbde5066542ee940065ea0ff1ed008b7",
+    "evaluation/m1_4_context_comparison.jsonl": "11088af77129c3b9f0ea39a646058a8bea1fbaeb0f1263e9310a2b163b8b7363",
+    "evaluation/m2_5_dev.json": "38fa767da2deb723ce7d4fe2208b5c7f4d764ba46c4e8670681ddd387ef3b76e",
+    "data/fixtures/tickets/fault_templates.json": "ea5c3678dfafb9dc8848f5310aca1988e87fb9b9135ace1c04d6523e8409f617",
+    "data/processed/documents.jsonl": "2f15380888b7a9e302fd4dbebd2778e8b4e5937a3fe4683ea3b1f13b4af25387",
+    "data/indexes/chroma/manifest.json": "75b52920f20f35dd1bdd74cb46b9c79edd98e22885d7bac79e3bbb0483f19033",
+    "data/indexes/bm25/index.json": "78ca77eaf096a261c970df0654ba1b447da76cef13df2180e245c0375a729393",
+    "scripts/evaluate_holdout.py": "319ff17cc1dbd83d3ffe3f2b47869115cca4c9445bc75b15ffdf0eacacdf4d59",
+    "src/enterprise_agent/rag/answer.py": "22adfe522664d9989e9dd600c17f33e6748373913c1ce6dbf08f48c9a6a329f7",
+    "src/enterprise_agent/rag/context.py": "90b7e5d5484ed480ffe7865b463b57deb4f37a8eea25580a97ea6ba2ba0400ba",
+    "src/enterprise_agent/rag/index.py": "4323340c52662584d4fba1766863b103dba1ae689da707e8fd1f0589c207b79c",
+    "src/enterprise_agent/rag/sparse.py": "91977fca08b8debce450f8d1890d19dab0cba7859fc98c0f17519ad60c8c8841",
+    "src/enterprise_agent/rag/fusion.py": "abcac649defa51285906f949e2c95fd3c5cea31d57b997b2bd803d199cb45929",
+    "src/enterprise_agent/rag/embeddings.py": "669e14db29e962ff06efc6ee0c36408e266bda87ed25f8d0f817b01c6bd62ba9",
+    "src/enterprise_agent/rag/chunker.py": "add407b2ec145ca068518d12a232b74c183db530758eec510db1771bc7ff9e0e"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "version": "service-regression-v2",
+  "frozen_utc": "2026-12-01T15:22:38.678838+00:00",
+  "split": "regression",
+  "seed": 42,
+  "seed_rows_sha256": "b74a2d3af55723988ca998f2a498d39f13de4e7a9f0bc35561e22ca18975587d",
+  "mode": "Fresh disposable DB per case and strategy. Form decisions are simulated harness events. No provider calls.",
+  "sha256": {
+    "evaluation/m5_service_regression.jsonl": "5f23bd8719a5d9fb8decabf347d2d7766ec467eb6bb157d2c7e219b39e32ab7d",
+    "scripts/evaluate_service.py": "c6c6a8218b6d7dbcc1f714991ee4c9619b4f0293cf1ac8d93866b024ae4ddc51",
+    "src/enterprise_agent/agent/fixed.py": "14f7218665fbd8d899d54931379f59d44693b9adc234ba9ad82bbb0966eb15d1",
+    "src/enterprise_agent/agent/workflow.py": "22a0ff0ac35ca5072cfd3dc2a92b398b66ba96b15637d9a3c0f885546ebc3360",
+    "src/enterprise_agent/agent/tools.py": "afe458b61542c165dd6e95fbe5d8afebcec4c04eec4ef30f174ea5142893b187",
+    "src/enterprise_agent/agent/loop.py": "43ddd94f97f4978be7ac21935a19df24cb8b50cb9a9b6f8d3a46dc5bb95778de",
+    "src/enterprise_agent/db/repository.py": "8ecf3f52a027fbad9705bd848cc909825248ca9a390d61849629984960370b16",
+    "src/enterprise_agent/db/seed.py": "56f9ffef9536f58146dd385e011b3577e267de3f552bf89d52eebe78b7ecba83",
+    "src/enterprise_agent/db/approval.py": "ef5b81cabcddad71457e8ceb8aef318be0a2bb53d1205c2d063baf84cb09b1b2"
+  },
+  "revision_note": "S03 regression exposed NOT_FOUND handling in the fixed control and its grader. The first run and its manifest are retained; retrieval holdout is unchanged."
+}

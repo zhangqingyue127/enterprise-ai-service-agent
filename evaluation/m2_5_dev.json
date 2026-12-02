@@ -1,0 +1,10 @@
+[
+  {"id":"T01","kind":"ticket","question":"What happened in SYN-0003 and what resolution was recorded?","ticket_id":"SYN-0003"},
+  {"id":"Q01","kind":"knowledge","question":"A Git remote still points to an old URL. Which Git command changes the URL of that existing remote?","doc_id":"ghdocs-managing-remote-repositories","quote_terms":["git remote set-url"]},
+  {"id":"A01","kind":"analytics","question":"How many service tickets were created in each category from October 29, 2026 through November 27, 2026 inclusive? Show the count for each category with any tickets.","date_from":"2026-10-29","date_to":"2026-11-28"},
+  {"id":"M01","kind":"multi","question":"What resolved SYN-0010? Find a sentence in its linked GitHub article that supports that resolution.","ticket_id":"SYN-0010","doc_id":"ghdocs-merge-conflicts","quote_terms":["local clone","push"]},
+  {"id":"U01","kind":"insufficient","question":"According to ticket SYN-0099, what are the exact steps of the training lab's internal packaging checklist?","ticket_id":"SYN-0099"},
+  {"id":"D01","kind":"draft","question":"Prepare a P3 access ticket titled 'Review training repository access'. Use this description: 'Read access to the training repository needs review.' Leave document links empty.","draft":{"title":"Review training repository access","description":"Read access to the training repository needs review.","category":"access","priority":"P3","doc_ids":[]}},
+  {"id":"D02","kind":"draft","question":"Prepare a P4 Git ticket titled 'Check training remote URL'. Use this description: 'The training clone still points to its old remote URL.' Leave document links empty.","draft":{"title":"Check training remote URL","description":"The training clone still points to its old remote URL.","category":"git","priority":"P4","doc_ids":[]}},
+  {"id":"Q02","kind":"knowledge","question":"How should I obtain the clone URL for a GitHub repository to avoid typing errors?","doc_id":"ghdocs-troubleshooting-cloning-errors","quote_terms":["copy","clone url"]}
+]
