@@ -1,5 +1,20 @@
 # Corpus review
 
+## M7 Git manual distribution
+
+Selected 105 English Git command manuals from local Git for Windows 2.54.0.windows.1.
+All 105 were readable and yielded distinct processed-content hashes and DESCRIPTION
+sections. The parser reads the manual header and body, drops the page footer and
+CSS, and preserves headings, option names and preformatted command lines. The
+installed distribution's LICENSE.txt identifies GPL version 2. Its digest and the
+105 raw/content digest pairs are in the [source manifest](../data/manifests/m7_git_manuals.json).
+The full HTML and derived manual text stay local. Source links point to the
+online manuals, whose current text may differ. No network acquisition was needed.
+The 2,052 chunks use the existing section-aware lexical splitter at 384 tokens
+with 64-token overlap. These counts are separate from the original eight GitHub
+Docs articles and 65 indexed passages. The new corpus does not establish
+coverage of GitHub Actions, hosting policy or private account state.
+
 ## M5 frozen questions and synthetic regressions
 
 The retrieval holdout has 16 new English questions, including 10

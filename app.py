@@ -49,6 +49,8 @@ def display(result: InteractiveAnswer) -> None:
                 st.text(p.text)
             st.link_button("Read on GitHub Docs", p.url)
     st.caption(f"Trace {result.trace_id}" + (f" · {result.model_id}" if result.model_id else ""))
+    with st.expander("Request measurements"):
+        st.json(result.measurement.model_dump())
 
 
 def main() -> None:

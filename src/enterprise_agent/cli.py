@@ -89,6 +89,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     from enterprise_agent import workflow_cli
     workflow_cli.register(commands)
+    manual = commands.add_parser("manual-search", help="Retrieve adaptive local Git manual evidence.")
+    manual.add_argument("--question", required=True)
     check = commands.add_parser("doctor", help="Check the local package and offline provider.")
     check.add_argument("--env-file", type=Path, help="Read provider configuration from this file.")
     inspect = commands.add_parser("inspect-fixtures", help="Preview local synthetic documents and citations.")
@@ -135,6 +137,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     for command in (retrieve, ask, tool, agent):
         command.add_argument("--strategy", choices=STRATEGIES, default="dense", help="Local retrieval method.")
     args = parser.parse_args(argv)
+    if args.command == "manual-search":
+        from enterprise_agent.rag.adaptive import AdaptiveManualSearch
+        try:
+            print(json.dumps(AdaptiveManualSearch().search(args.question), indent=2))
+            return 0
+        except (OSError, ValueError, KeyError) as exc:
+            print(f"Manual lookup failed: {exc}", file=sys.stderr)
+            return 1
     if args.command == "workflow":
         return workflow_cli.execute(args)
     if args.command == "review-ticket":

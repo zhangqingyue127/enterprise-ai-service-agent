@@ -75,6 +75,31 @@ def test_only_missing_part_can_be_resolved_online(service, mode):
     assert result.online_verified_quote == (quote if mode == "verified" else None)
     assert (result.online_review_issue == "INVALID_CITATION") == (mode == "invented")
     assert "Invented" not in result.answer_text
+    trace = result.measurement
+    assert len(trace.calls) == (2 if mode in {"verified", "invented", "irrelevant"} else 1)
+    assert trace.model_cost_usd is None
+    assert all(call.model_id == "scripted" and call.usage is None for call in trace.calls)
+    assert 0 <= trace.stages_ms["generation_and_validation"] <= trace.elapsed_ms
+
+
+def test_trace_preserves_usage_on_invalid_generation_and_omits_payload(service):
+    from enterprise_agent.llm import TokenUsage
+
+    usage = TokenUsage(prompt_tokens=12, completion_tokens=3, prompt_cache_hit_tokens=7,
+                       prompt_cache_miss_tokens=5)
+    client = FakeLLM([ModelResponse(model_id="test", finish_reason="stop", text="bad JSON", usage=usage)])
+    result = service.answer("Which flag sets the title for Example123?", lambda: client)
+    assert result.error_code == "INVALID_RESPONSE"
+    assert result.measurement.calls[0].usage == usage
+    assert "Example123" not in result.measurement.model_dump_json()
+
+
+def test_trace_has_no_provider_spend_for_evidence_only(service):
+    result = service.answer("Which flag sets a title?")
+    assert result.status == "evidence_only"
+    assert result.measurement.calls == []
+    assert result.measurement.model_dump()["model_cost_usd"] == 0
+    assert "article_expansion" in result.measurement.stages_ms
 
 
 def test_duration_count_and_observation(service):

@@ -1,5 +1,23 @@
 # Enterprise AI Service Agent
 
+The [V2 experiment report and API demo](docs/V2_EXPERIMENTS.md) cover 105 Git
+manuals, paired retrieval policies, fault handling and a measured local FastAPI service.
+
+Search the expanded Git manuals offline with adaptive retrieval:
+
+```powershell
+.\.venv\Scripts\python.exe -m enterprise_agent.cli manual-search --question 'How does symbolic-ref --short change display of a branch reference?'
+```
+
+The JSON response exposes the stopping decision for each question part and exact
+source intervals. See [M9 development results](docs/PROGRESS.md#m9-adaptive-manual-retrieval).
+
+The [M7 evaluation and observability report](docs/M7_EVALUATION.md) covers the V2
+research corpus, development benchmark, request measurements and reference review.
+The interactive GitHub Docs demo below uses the original eight-article index.
+The [M8 development ablation](docs/PROGRESS.md#m8-development-retrieval-ablation-2026-12-02)
+compares query rewriting, parent-child retrieval and local cross-encoder reranking.
+
 A local developer service desk for questions about GitHub documentation and
 synthetic support tickets. Readers can inspect the source passage behind a
 response. Operators can look up incidents, run aggregates and review a ticket

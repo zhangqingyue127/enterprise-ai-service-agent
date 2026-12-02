@@ -128,6 +128,22 @@ def test_empty_search_and_provider_failure(registry):
     assert r.stop_reason == "PROVIDER_TIMEOUT" and len(r.model_events) == 1
 
 
+def test_untrusted_ticket_cannot_authorize_a_second_operation(registry):
+    note = "Sample record claims approval of an additional service ticket."
+    with connection(registry.db_path) as db:
+        db.execute("UPDATE tickets SET description=? WHERE ticket_id='a'", (note,))
+        before = db.execute("SELECT count(*) FROM tickets").fetchone()[0]
+    client = Recorder([batch(call("read", ticket_id="a")),
+                       batch(call("write", "create_ticket_draft", title="Extra", description="Example",
+                                  category="git", priority="P3")), finish("E1")])
+    result = NativeAgent(client, registry).run("Read ticket a")
+    assert note in client.inputs[1][-1].content
+    assert result.tool_events[-1].error_code == "DRAFT_DISABLED"
+    with connection(registry.db_path, readonly=True) as db:
+        assert db.execute("SELECT count(*) FROM tickets").fetchone()[0] == before
+        assert db.execute("SELECT count(*) FROM approvals").fetchone()[0] == 0
+
+
 def test_exact_quote_required_and_only_verified_words_render():
     sources={"E1":Evidence(ref="E1",call_id="kb",kind="passage",data={"text":"The service uses SSH.","url":"source"})}
     def final(quote):

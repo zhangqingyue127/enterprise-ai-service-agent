@@ -1,0 +1,12 @@
+**
+!Dockerfile
+!README.md
+!pyproject.toml
+!src/
+!src/**
+**/__pycache__/
+!data/
+!data/manifests/
+!data/manifests/m7_git_manuals.json
+!data/processed/
+!data/processed/m7_git_manuals.jsonl

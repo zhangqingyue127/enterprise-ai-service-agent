@@ -1,5 +1,78 @@
 # Learning notes
 
+## M10–M12 interview demo
+
+**How did you evaluate compression?** I measured source coverage and tokenizer
+length on the same reviewed questions. Shorter contexts lost eleven complete
+cases on the 60-question test, so compression remains optional.
+
+**When is replay safe?** A cached public evidence lookup has no external side
+effect. A confirmed ticket write requires an application-checked identity,
+matching state and an idempotent transaction.
+
+**What can you infer from the load test?** It measures single-process loopback
+HTTP with eight concurrent clients and four repeated questions. Deployment
+startup, cold queries and a multi-user production workload need separate tests.
+
+**Exercise.** Send the same lookup twice, enable compression on the second
+request, and locate each returned substring at its source offsets.
+
+## M9 stopping decisions
+
+**What bounds the retrieval loop?** Each of up to two parts gets one shallow
+search and at most one deeper retry. A request therefore makes at most four searches.
+
+**How can an early stop fail?** D004 reached the word-overlap threshold before
+the selected passages included the registered evidence. D017 demonstrates the
+opposite error: the gate withheld a result despite evidence in fixed retrieval.
+
+**How is provenance checked?** The CLI builds its index from hash-verified manuals.
+It slices each returned excerpt from the recorded document and reports the interval.
+
+**Exercise.** Compare D004 and D017 in the M9 receipt. Decide which failure would
+benefit from searching deeper and which calls for changing evidence selection.
+
+## M8 interview practice
+
+**Why use a cross-encoder after retrieval?** It processes query and passage
+together. Scoring twelve candidate pairs bounds its cost per query.
+
+**Why can a small retrieval window help?** A focused child can match a specific
+option. Expanding its original source interval can recover the surrounding explanation.
+
+**Why keep the baseline?** The paired comparison on development questions
+separates changes in retrieval from changes in generation. A held-out comparison
+is still needed before changing defaults.
+
+**Exercise.** In the M8 receipt, find a query for which parent-child succeeded
+and baseline missed. Compare the source intervals and identify which required
+fact became available.
+
+## M7 interview practice
+
+**How did you preserve the original baseline?** I captured the Git commit and
+tree IDs, verified the frozen artifact hashes and reran the baseline offline tests
+before changing the request path. The research corpus has separate inputs.
+
+**How did you reduce evaluation leakage?** I used disjoint manual IDs for dev
+and test evidence. The development benchmark opens only the dev labels. Public
+manuals still repeat some facts across commands, so disjoint IDs alone cannot
+prove conceptual independence.
+
+**What does the latency measurement cover?** I measured elapsed time with a
+monotonic clock. The development benchmark times a warm in-memory search. A
+separate interactive trace includes local setup, retrieval and article expansion.
+
+**How do you calculate provider spend?** I count attempted requests and preserve
+reported token usage. A dated rate card can price cached input, other input and
+output. Missing usage or unknown rates leave the estimate unavailable.
+
+**Exercise.** Open the recorded dev retrieval results, select one missed case,
+and inspect its top five chunks. Determine whether the source is absent, a
+different passage from the same manual ranked higher, or the chosen gold span
+crosses a chunk boundary. Record the case ID and supporting passage before
+proposing a change.
+
 ## Following up on missing evidence
 
 **What can an exact citation check establish?** It establishes that the quoted

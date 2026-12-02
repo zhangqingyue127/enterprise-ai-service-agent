@@ -49,6 +49,8 @@ ChatMessage = Annotated[TextMessage | AssistantMessage | ToolResult, Field(discr
 
 
 class TokenUsage(Contract):
+    prompt_cache_hit_tokens: NonNegativeInt | None = None
+    prompt_cache_miss_tokens: NonNegativeInt | None = None
     prompt_tokens: NonNegativeInt | None = None
     completion_tokens: NonNegativeInt | None = None
     total_tokens: NonNegativeInt | None = None

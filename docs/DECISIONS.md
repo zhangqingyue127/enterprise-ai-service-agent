@@ -1,5 +1,33 @@
 # Architecture decisions
 
+## M10–M12 deployment defaults
+
+Serve full, uncompressed lexical excerpts by default. Compression lost registered
+evidence in development. Select reranking at startup, bound in-memory caches,
+and limit semantic sharing to equivalent public manual questions. Keep approval
+and ticket state outside the public document cache. The local HTTP interface
+only exposes health and read-only search operations. The shippable Docker recipe
+targets the lexical mode.
+
+## M9 stopping policy
+
+Expose adaptive retrieval as a separate CLI command. Keep fixed retrieval as the
+demo default after the development coverage regression. The 55% query-term
+overlap cutoff and exact long-option check are initial explainable heuristics.
+A passing window is labeled an evidence candidate. Exact offsets verify its
+origin, while semantic sufficiency still needs independent judgment.
+
+## M7 corpus, split and measurement boundaries
+
+Use the 2.54.0.windows.1 Git distribution already present on the development
+machine. It supplies real, overlapping technical documentation with known local
+bytes. Pin raw HTML and processed English text separately. Build the research
+corpus beside the historical GitHub Docs corpus. Keep manual IDs used for
+development evidence disjoint from those used for candidate test evidence.
+Use a fresh 100-ticket seed for database reference checks. The owner reviewed the references and five evidence spans were revised. Record model-call attempts at the
+provider boundary so timeouts and invalid provider outputs remain visible.
+Apply dated prices after collection, when model IDs and usage are available.
+
 ## Interactive question parts and source follow-up, 2026-12-02
 
 Use the frozen retrievers as the first stage. Enrich local evidence before

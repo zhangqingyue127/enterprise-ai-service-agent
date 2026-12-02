@@ -1,5 +1,77 @@
 # Milestone progress
 
+## M10–M12 local verification
+
+Completed the development and reviewed test retrieval comparisons, checked
+agent failures and approval isolation, and exercised the FastAPI service over
+real concurrent loopback connections. The focused fault and cache suite passed
+47 cases. Docker build and startup await an available container runtime.
+Full offline regression passed 212 tests with six optional skips on Windows
+and 217 with one optional skip on WSL. The WSL run emitted 17 upstream
+deprecation warnings. Lexical, adaptive and quality API lifespan configurations
+each returned five actual source passages on the Windows model environment.
+[Experiment report, limitations and demo](V2_EXPERIMENTS.md)
+
+## M9 adaptive manual retrieval
+
+The experimental CLI routes requests needing local observations to clarification.
+For up to two explicit question parts it searches three child passages per part,
+expands the source windows, and checks query-term overlap and exact long-option
+presence. A part with no qualifying candidate gets one rewritten search over
+twelve children. The response returns up to five excerpts overall and at most
+2,000 characters per excerpt. Source IDs index the response's passages starting
+at one. This offline path never calls a model.
+
+Run `python scripts/evaluate_m9.py` to compare the fixed M8 parent-child
+retriever with M9 on the reviewed development labels. The raw observations are
+in `runs/m9/dev.json`. Complete registered evidence was present on 11/16 fixed
+and 9/16 adaptive queries. On D004 the shallow search stopped on a candidate
+without the reference span. D017 exhausted its budget and withheld the result
+even though fixed retrieval found the span. Both systems covered both parts of
+D019 and missed the first fact of D020. All three observation/ambiguity cases
+requested clarification before search. There were 20 index calls across these
+19 questions. The service and reliability cases are outside the manual search
+experiment. Windows offline pytest passed 209 tests with six optional skips.
+
+## M8 development retrieval ablation, 2026-12-02
+
+Ran five paired strategies on 16 development questions with source intervals.
+All use BM25 candidate selection, 12 candidates, at most five results and
+2,000 characters per result. The parent-child variant searches 128-token
+children with 24 tokens of overlap and expands their source intervals by up to
+400 characters on each side. Baseline passages use 384 tokens and 64 overlap.
+The cross-encoder scores query/passage pairs truncated to 256 tokens on CPU.
+Strategy order rotates by case. Warm measurements exclude index and model setup.
+
+| Strategy | All required intervals in final passages | P95 search and rerank |
+| --- | ---: | ---: |
+| Baseline | 7/16 | 4.55 ms |
+| Rule-based query rewrite | 7/16 | 3.42 ms |
+| Parent-child | 11/16 | 8.56 ms |
+| TinyBERT rerank | 9/16 | 46.13 ms |
+| Rewrite + parent-child + rerank | 11/16 | 36.09 ms |
+
+These results concern development evidence coverage. P95 is the maximum of
+16 observations. The same ceiling allows different actual amounts of text.
+The parent-child result includes the effect of changing the child window.
+Keep the production-facing demo default. These are the rerun results after owner review of the M7 references.
+
+Run `python scripts/compare_m8.py` in the prepared project environment.
+The local JSON receipt is `runs/m8/dev-ablation.json`. To prepare another
+machine, download `tokenizer.json` and `onnx/model_quint8_avx2.onnx` from
+the [Apache-2.0 model revision](https://huggingface.co/cross-encoder/ms-marco-TinyBERT-L2-v2/tree/81d1926f67cb8eee2c2be17ca9f793c7c3bd20cc)
+into `data/models/m8-tinybert/`, using their basenames. PairRanker checks both
+hashes before loading the quantized ONNX model. No Torch or remote inference is required.
+
+## M7 reference review, 2026-12-02
+
+Captured the M6 commit and tree, verified both historical M5 manifests, and ran
+the original Windows offline suite (199 passed, six skipped). The V2 development
+branch adds local Git manual ingestion, request measurements on the Docs desk,
+a 100-question candidate test split and an independent 22-question development
+split. The reviewed test labels are frozen in m7_inputs.json. Only the development
+retrieval cases have been scored. [Acceptance evidence and commands](M7_EVALUATION.md)
+
 ## Portfolio closeout, 2026-12-02
 
 The v1.1 roadmap ends at M6. Its local portfolio gate passed. The README,

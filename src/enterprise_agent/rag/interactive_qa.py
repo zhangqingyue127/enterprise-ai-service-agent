@@ -2,6 +2,7 @@
 
 import json
 import re
+from time import perf_counter
 from collections.abc import Callable
 from datetime import datetime
 from functools import cached_property
@@ -12,6 +13,7 @@ from pydantic import Field
 
 from enterprise_agent.llm import Contract, LLMClient, ModelResponse, TextMessage, TokenUsage
 from enterprise_agent.provider import ProviderError
+from enterprise_agent.telemetry import CallMeasurement, RequestMeasurement
 from enterprise_agent.rag.answer import (
     Claim, Draft, EVIDENCE_RULE, GroundedAnswer, IDENTITY_PROMPT, IDENTITY_RESPONSE,
     IdentityExample, QAError, RAGService, pending_text, resolve, uses_identity_template,
@@ -61,6 +63,7 @@ class PartAnswer(Contract):
 
 
 class InteractiveAnswer(GroundedAnswer):
+    measurement: RequestMeasurement = Field(default_factory=RequestMeasurement)
     parts: list[PartAnswer] = Field(default_factory=list)
     online_part: int | None = None
     online_verified_quote: str | None = None
@@ -92,8 +95,16 @@ def question_parts(question: str) -> list[PartAnswer]:
     return parts
 
 
-def request(client: LLMClient, system: str, payload: str) -> ModelResponse:
-    response = client.chat([TextMessage(role="system", content=system), TextMessage(role="user", content=payload)])
+def request(client: LLMClient, system: str, payload: str, trace: RequestMeasurement) -> ModelResponse:
+    messages = [TextMessage(role="system", content=system), TextMessage(role="user", content=payload)]
+    call = CallMeasurement()
+    trace.calls.append(call)
+    start = perf_counter()
+    try:
+        response = client.chat(messages)
+        call.model_id, call.usage = response.model_id, response.usage
+    finally:
+        call.elapsed_ms = (perf_counter() - start) * 1000
     if response.finish_reason != "stop" or not response.text or response.tool_calls:
         raise QAError("INVALID_RESPONSE", "The provider returned an incomplete or unexpected answer.")
     return response
@@ -131,7 +142,7 @@ class InteractiveQA(RAGService):
         first = parts[0]
         if len(parts) == 1 and uses_identity_template(first.question, result.evidence):
             response = request(client, IDENTITY_PROMPT, "Question:\n" + first.question
-                               + "\n\nSource passages (JSON):\n" + prompt_context(result.evidence))
+                               + "\n\nSource passages (JSON):\n" + prompt_context(result.evidence), result.measurement)
             result.model_id, result.usage = response.model_id, response.usage
             try:
                 identity = IDENTITY_RESPONSE.validate_json(response.text)
@@ -145,7 +156,7 @@ class InteractiveQA(RAGService):
                                                     question=first.question, identity_example=True)
             first.status = "supported"
             return
-        response = request(client, PART_PROMPT, payload(parts, result.evidence))
+        response = request(client, PART_PROMPT, payload(parts, result.evidence), result.measurement)
         result.model_id, result.usage = response.model_id, response.usage
         choices = selections(response, parts)
         for part in parts:
@@ -178,7 +189,7 @@ class InteractiveQA(RAGService):
                            url=online.url, start=0, end=len(online.quote), text=online.quote, chunks=[])
         context = " ".join(p.question for p in result.parts if p.status != "observation_required")
         response = request(client, PART_PROMPT + "\nFor this official excerpt return at most one contiguous quote.",
-                           payload([part], [evidence], context=context))
+                           payload([part], [evidence], context=context), result.measurement)
         result.online_review_usage = response.usage
         claims = selections(response, [part])[part.id]
         if not claims:
@@ -195,15 +206,19 @@ class InteractiveQA(RAGService):
     def answer(self, question: str, provider: Callable[[], LLMClient] | None = None, *,
                web_lookup: Callable[[str], OnlineEvidence] | None = None, verify_web: bool = False) -> InteractiveAnswer:
         result = InteractiveAnswer()
+        trace = result.measurement
+        started = perf_counter()
         try:
             if not question.strip() or len(question) > 4000:
                 raise QAError("INVALID_QUERY", "Enter an English question of 1 to 4000 characters.")
-            result.parts = question_parts(question.strip())
+            with trace.stage("question_parts"):
+                result.parts = question_parts(question.strip())
             public = [p for p in result.parts if p.status == "pending"]
             if public:
                 query = question.strip() if len(public) == len(result.parts) else " ".join(p.question for p in public)
                 try:
-                    result.evidence = self.retrieve_context(query)
+                    with trace.stage("retrieval_and_context"):
+                        result.evidence = self.retrieve_context(query)
                 except QAError as exc:
                     if exc.code not in {"NO_RESULTS", "EMPTY_INDEX", "EMPTY_CONTEXT", "INDEX_MISSING", "RETRIEVAL_FAILED"}:
                         raise
@@ -214,7 +229,8 @@ class InteractiveQA(RAGService):
                     raise QAError("RETRIEVAL_FAILED", f"Local index verification failed ({type(exc).__name__}).") from exc
                 if result.local_issue not in {"INDEX_MISSING", "RETRIEVAL_FAILED"}:
                     try:
-                        result.evidence = self.articles.expand([p.question for p in public], result.evidence)
+                        with trace.stage("article_expansion"):
+                            result.evidence = self.articles.expand([p.question for p in public], result.evidence)
                     except (OSError, ValueError, KeyError) as exc:
                         raise QAError("RETRIEVAL_FAILED", f"Local article verification failed ({type(exc).__name__}).") from exc
                 if provider is None:
@@ -222,13 +238,16 @@ class InteractiveQA(RAGService):
                     result.answer_text = "Retrieved passages are ready to inspect. Answer generation is off."
                     return result
                 if result.evidence:
-                    self.local_answer(public, result, provider())
+                    with trace.stage("generation_and_validation"):
+                        self.local_answer(public, result, provider())
                 gap = next((p for p in public if p.status == "pending"), None)
                 if gap and web_lookup:
-                    result.online_part, result.online = gap.id, web_lookup(gap.question)
+                    with trace.stage("official_lookup"):
+                        result.online_part, result.online = gap.id, web_lookup(gap.question)
                     if verify_web and result.online.status == "found":
                         try:
-                            self.check_web(gap, result, provider())
+                            with trace.stage("official_excerpt_review"):
+                                self.check_web(gap, result, provider())
                         except (QAError, ProviderError) as exc:
                             result.online_review_issue = exc.code
             for part in result.parts:
@@ -239,4 +258,6 @@ class InteractiveQA(RAGService):
             result.answer_text = "\n\n".join((p.question + "\n" if len(ordered) > 1 else "") + p.text for p in ordered)
         except (QAError, ProviderError) as exc:
             result.error_code, result.answer_text = exc.code, str(exc)
+        finally:
+            trace.elapsed_ms = (perf_counter() - started) * 1000
         return result

@@ -1,0 +1,23 @@
+{
+  "baseline_commit": "a251d9f2fdfdd78c02acdaaabeeb9e326bef871f",
+  "baseline_tree": "9d1d1e53cda7a876ea98b70c51b1acbfa81ce7b5",
+  "baseline_windows_offline": {
+    "passed": 199,
+    "skipped": 6
+  },
+  "baseline_m5_retrieval_verified_files": 16,
+  "baseline_m5_service_verified_files": 9,
+  "seed_rows_sha256": "b74a2d3af55723988ca998f2a498d39f13de4e7a9f0bc35561e22ca18975587d",
+  "candidate_status": "Owner review received; five evidence intervals revised and labels frozen before held-out scoring.",
+  "sha256_lf": {
+    "data/manifests/m7_git_manuals.json": "a3fca53b991a613e46f20d5d5a945b6001189020ea1a0e171d972beb0e7d0f9e",
+    "evaluation/m7_test_candidates.jsonl": "29fdbbbbe83bb4758029e80f946be8f86ee6e682cf353f416daaa95a006ad655",
+    "evaluation/m7_dev.jsonl": "50f5ff7a18035f28351223d214d944a527f7720f0a0f05f484c2c75b00464652",
+    "evaluation/m5_freeze.json": "4767d0126dc97ebc3523df6814f9a837d5b5adf8b1ed7a5625df881404b048f0",
+    "evaluation/m5_service_freeze.json": "8c673f7f8c993f8813ff6904a115db172f071aef3a50a94ee7c75d48a3054764"
+  },
+  "pre_review_label_sha256_lf": {
+    "evaluation/m7_dev.jsonl": "2361c79afde4c3e353da72e7437648e6c77cca62c07302c184d2275c9fb8d06a",
+    "evaluation/m7_test_candidates.jsonl": "d77a31529e8979a7f3d19db204bd4cd7e1fb867ba6b74bd5689d9fa7e074b0d9"
+  }
+}
