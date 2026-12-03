@@ -1,5 +1,63 @@
 # Learning notes
 
+## V3 multimodal interview
+
+**Why does cross-language reranking help?** Dense retrieval quickly narrows
+the candidates. The cross-encoder then reads the original question and each
+candidate jointly. Its benefit depends on whether the candidate pool contains
+the evidence and must be checked against its CPU latency.
+
+**How do you cite an extracted table value?** Keep the document hash, page,
+bounding box, row label, column header and units. The same number in an
+adjacent row can mean something different.
+
+**How do you localize a screenshot failure?** Compare the original image,
+OCR boxes, visual model output, query and cited passage. Successful text
+recognition can still lead to an irrelevant document.
+
+**What can a page-crop test establish?** It checks whether a rendered excerpt
+matches the correct page under known transformations. Open-ended semantic
+queries require a separate text-to-image evaluation.
+
+**Exercise.** Examine the four page-crop cases in the V3 report. For a missed
+page, check the individual text and visual ranks before interpreting the
+fused result. Explain which source signal the system lacked.
+
+## M14 retrieval interview
+
+**How does a query reach a citation?** The CLI passes the original or supplied
+query to the selected retriever. A ranked window carries the URL, revision
+and half-open character offsets in the normalized original article.
+
+**What does the translation experiment isolate?** Holding the corpus, windows
+and retriever fixed shows how rankings change with a supplied translation.
+An automatic translation system would introduce its own errors and latency.
+
+**Why score passages instead of documents?** A hit on the credentials article
+can return a Windows section for a macOS question. The answer needs evidence
+specific to the requested platform.
+
+**Exercise.** Look up M13-05 in both M14 result files and compare the top
+passage offsets with the reference printed by `scripts/check_m13.py`.
+
+## M13 cross-language evidence
+
+**Why choose different topics in each language?** Each positive question
+must cross a language boundary to reach the registered evidence. The tradeoff
+is that this small set cannot separate topic difficulty from language difficulty.
+
+**Why keep two hashes?** The raw hash identifies the response captured from
+the publisher. The content hash identifies the text that a citation points into
+after formatting changes.
+
+**What does an exact quote check establish?** It verifies that a labeled
+passage exists at a reproducible location. Retrieval and answer generation
+need separate experiments.
+
+**Exercise.** Read M13-08 and the Chinese username article. Identify the command
+that could resolve the question locally, and explain why the example output
+does not establish the user's actual configured name.
+
 ## M10–M12 interview demo
 
 **How did you evaluate compression?** I measured source coverage and tokenizer

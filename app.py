@@ -60,7 +60,11 @@ def main() -> None:
     parser.add_argument("--db", type=Path, default=DEFAULT_DB)
     options, _ = parser.parse_known_args(sys.argv[1:])
     live = options.live
-    workspace = st.sidebar.radio("Workspace", ["GitHub Docs", "Service desk", "Recoverable workflow"])
+    workspace = st.sidebar.radio("Workspace", ["GitHub Docs", "Service desk", "Recoverable workflow", "Document and screenshot search"])
+    if workspace == "Document and screenshot search":
+        from enterprise_agent.media_ui import show
+        show()
+        return
     if workspace == "Recoverable workflow":
         try:
             from enterprise_agent.workflow_ui import workflow_page

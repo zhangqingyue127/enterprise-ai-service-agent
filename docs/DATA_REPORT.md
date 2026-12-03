@@ -1,5 +1,70 @@
 # Corpus review
 
+## V3 document and screenshot inputs
+
+The [media manifest](../data/manifests/v3_media.json) pins the original public
+GitHub Training Kit PDF and two project-authored fixtures. The unmodified
+GitHub Git Cheat Sheet is attributed to GitHub Training Kit contributors under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). GitHub trademarks
+remain reserved. [Publisher](https://training.github.com/) · [License](https://github.com/github/training-kit#license)
+
+The four pages include a real two-column layout, a flow diagram, a synthetic
+ruled parameter table and a raster-only maintenance handoff. The terminal
+image renders stderr from a real duplicate-remote attempt in a disposable
+repository. It contains no private user data. The scan values are invented
+for testing and must not enter the GitHub knowledge corpus. Known limitations
+include joined words in OCR and repeated decorative glyphs in the public PDF.
+The M18 cases are independently stored outside runtime data.
+
+## M13 bilingual development corpus
+
+The six rendered GitHub Docs articles below cover different topics in each
+language. Each positive question needs evidence written in the other language.
+Read the [development questions, expected answers and verbatim passages](../evaluation/m13_dev.json)
+alongside the documents. In each case the requested answer language is the query language.
+
+| Case | Question language | Document to inspect | Fact to review |
+| --- | --- | --- | --- |
+| M13-01 | Chinese | [Testing an SSH connection](../data/m13/en-testing-your-ssh-connection.md) | Expected remote exit code |
+| M13-02 | Chinese | [Checking for SSH keys](../data/m13/en-checking-for-existing-ssh-keys.md) | Listing the default key directory |
+| M13-03 | Chinese | [Merge conflicts](../data/m13/en-about-merge-conflicts.md) | Editing and deleting the same file across branches |
+| M13-04 | English | [Managing remote repositories](../data/m13/zh-managing-remote-repositories.md) | Effect on the hosted repository when removing a local remote |
+| M13-05 | English | [Caching credentials](../data/m13/zh-caching-your-github-credentials-in-git.md) | Credential storage on macOS |
+| M13-06 | English | [Setting a Git username](../data/m13/zh-setting-your-username-in-git.md) | Effect on previous and future commits |
+
+M13-07 asks for an employer's key rotation interval. M13-08 asks for the
+current author setting on the user's machine. None of these six documents
+contains that policy or observes that checkout. The sample author in a
+command example is an especially plausible wrong answer to M13-08.
+
+**Acquisition and quality.** Three English snapshots come from the verified
+November 28 collection. Three new Chinese Markdown responses were retrieved
+December 3 (16,804 bytes total). The initial sandbox probe failed DNS resolution
+and an approval attempt failed before execution. The authorized retry obtained all
+three. The [manifest](../data/manifests/m13_sources.json) records each published
+URL, locale, capture time, revision (raw SHA-256), normalized digest and license.
+All six articles have distinct raw and normalized digests, complete metadata
+and zero unresolved Liquid markers. Review found repeated platform instructions
+within the credentials article, which retain their platform labels.
+
+**Attribution and changes.** The authors are GitHub and the GitHub Docs
+contributors. Their documentation is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The [upstream license statement](https://github.com/github/docs#license)
+describes the coverage. Local copies normalize line endings and replace
+platform wrappers with labels using the existing article cleaner. Two
+presentation repairs apply to the Chinese sources: standalone line-break tags
+became blank lines, and a fenced further-reading link became a list item.
+The original language, command examples and source wording are preserved.
+Original response bytes remain in the local raw cache. The six normalized
+Markdown files are included for offline verification on a fresh checkout.
+
+**Acceptance.** The verifier checks source and content digests (raw when
+available), and locates each positive evidence quote exactly once in its
+named document. It prints half-open Unicode character offsets into the
+normalized Markdown. These are development labels assembled before retrieval.
+Topic and language are coupled in this small sample. Its coverage cannot
+support a general comparison of English and Chinese retrieval quality.
+
 ## M7 Git manual distribution
 
 Selected 105 English Git command manuals from local Git for Windows 2.54.0.windows.1.

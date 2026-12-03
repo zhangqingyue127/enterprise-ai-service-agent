@@ -1,6 +1,7 @@
 """Keep offline tests independent of developer credentials and network access."""
 
 import socket
+import sys
 
 import pytest
 
@@ -40,6 +41,16 @@ def offline_environment(monkeypatch, request):
     def deny_network(*args, **kwargs):
         pytest.fail("An offline test attempted network access.")
 
+    connect = socket.socket.connect
+
+    def offline_connect(sock, address):
+        # Windows asyncio implements its internal wakeup pipe with the stdlib's
+        # loopback socketpair. Keep application-initiated connections blocked.
+        if (sys.platform == "win32" and address[0] in {"127.0.0.1", "::1"}
+                and sys._getframe(1).f_code is getattr(socket.socketpair, "__code__", None)):
+            return connect(sock, address)
+        deny_network()
+
     monkeypatch.setattr(socket, "getaddrinfo", deny_network)
-    monkeypatch.setattr(socket.socket, "connect", deny_network)
+    monkeypatch.setattr(socket.socket, "connect", offline_connect)
     monkeypatch.setattr(socket.socket, "connect_ex", deny_network)

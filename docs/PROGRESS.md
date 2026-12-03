@@ -1,5 +1,60 @@
 # Milestone progress
 
+## V3 local retrieval, document and media gates
+
+- **M14.** Both official multilingual snapshots are on D: and their ten
+  assets passed digest verification. Real CPU inference covered all six
+  development references in the top three with BGE-M3. Reranking put all
+  six first. On four separately registered questions it moved one additional
+  reference to rank one, at a substantial latency cost.
+- **M15.** Three registered PDF cases produced correctly located structured
+  regions at rank one. The fixed-window extraction baseline missed all three
+  under the clean-region rubric. Inputs included an actual public two-column
+  PDF, a synthetic table and a raster-only page.
+- **M16.** An uploaded diagnostic was read using real local OCR and retrieved
+  its Chinese documentation passage. The Streamlit test sent the incident
+  to the existing ticket form, checked that no ticket existed before approval
+  and checked that exactly one ticket existed after approval in an isolated DB.
+  After correcting imported normalization weights, local Gemma also read the
+  exact diagnostic. It did not finish a source-grounded English reply within
+  the generation budget, and the UI withheld the incomplete output.
+  Replaying the same evidence with a 12-minute answer budget produced an
+  English explanation in 410 seconds and a Chinese quote verified against
+  the pinned source. Both attempts are preserved in the V3 report.
+- **M17.** The crop-only geometric matcher found three of four reference
+  pages at rank one. The text-only page baseline found two. All raw rankings
+  and the unrecognized crop were retained.
+  In a separate text-to-page experiment, cached Gemma image tokens gave
+  3/4 top-one hits. Fusion with BM25 gave 2/4. Scoring four pages took
+  about seven minutes per question on this CPU.
+- **M18.** The evaluation keeps multilingual, screenshot, region and page
+  scores separate. The Windows offline suite with the UI extra passed 225
+  tests. An initial Windows AppTest failure exposed the stdlib loopback
+  socketpair used by asyncio. The test fixture now allows only the stdlib
+  wakeup pair and still denies application-originated network connections.
+
+[Run the demos and inspect the results](V3_MULTIMODAL.md)
+
+## M14 baseline experiments, 2026-12-03
+
+Moved from M13 review to the paired cross-language retrieval experiment.
+The bilingual CLI returns citable passages for original and caller-translated
+queries. Measured four configurations on the M13 development set. The
+Windows offline suite passed 215 tests with six skips. Multilingual model
+retrieval and reranking are pending a large-download budget decision.
+[Experiment and ranked lists](RETRIEVAL_REPORT.md#m14-cross-language-development-baselines)
+
+## M13 bilingual corpus review, 2026-12-03
+
+Prepared three English and three Chinese GitHub Docs articles and eight
+development cases. Reviewed six cross-language references against the source
+text and two abstentions against the scope of the corpus. The offline verifier
+matched all six original and normalized snapshots and located six reference
+passages. Windows offline pytest passed 212 tests with six skips. The owner
+review is pending before M14 retrieval experiments.
+[Review packet](DATA_REPORT.md#m13-bilingual-development-corpus) ·
+[Verifier](../scripts/check_m13.py)
+
 ## M10–M12 local verification
 
 Completed the development and reviewed test retrieval comparisons, checked

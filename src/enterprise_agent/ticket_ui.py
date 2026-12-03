@@ -58,9 +58,10 @@ def show_review(path: Path, thread: str, pending: PendingDraft) -> None:
 
 
 def draft_fields() -> dict | None:
+    prefill = st.session_state.get("media_ticket_prefill", {})
     with st.form("prepare-ticket"):
-        title = st.text_input("Ticket title", max_chars=120)
-        description = st.text_area("Description", max_chars=2000)
+        title = st.text_input("Ticket title", value=prefill.get("title", ""), max_chars=120)
+        description = st.text_area("Description", value=prefill.get("description", ""), max_chars=2000)
         category = st.selectbox("Category", get_args(Category))
         priority = st.selectbox("Priority", get_args(Priority), index=2)
         links = st.text_input("Linked document IDs (optional, comma-separated)")
@@ -75,6 +76,7 @@ def show_draft_form(registry: ToolRegistry, thread: str) -> None:
     if args := draft_fields():
         result = registry.execute("create_ticket_draft", args, thread_id=thread, request_id=uuid4().hex)
         if isinstance(result.data, PendingDraft) and result.ok:
+            st.session_state.pop("media_ticket_prefill", None)
             st.session_state["ticket_pending"] = result.data
             st.rerun()
         st.error(f"{result.error_code} · {result.message}")

@@ -1,0 +1,201 @@
+{
+  "group": "pages",
+  "strategy": "bm25",
+  "label_sha256": "dc1ce696985e5618b1cbd0c0867f56b2617fb1f2862f7d526db5981f786d054e",
+  "provider_requests": 0,
+  "billed_cost": null,
+  "runs": [
+    {
+      "id": "I1",
+      "method": "text",
+      "ms": 0.11,
+      "hit_rank": null,
+      "hits": [
+        {
+          "file": "github-git-cheat-sheet.pdf",
+          "page": 2,
+          "sha256": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+          "score": 0.01639344262295082,
+          "text_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "I1",
+      "method": "crop",
+      "ms": 32.96,
+      "hit_rank": null,
+      "hits": []
+    },
+    {
+      "id": "I1",
+      "method": "fusion",
+      "ms": 26.16,
+      "hit_rank": null,
+      "hits": [
+        {
+          "file": "github-git-cheat-sheet.pdf",
+          "page": 2,
+          "sha256": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+          "score": 0.01639344262295082,
+          "text_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "I2",
+      "method": "text",
+      "ms": 0.08,
+      "hit_rank": 1,
+      "hits": [
+        {
+          "file": "github-git-cheat-sheet.pdf",
+          "page": 2,
+          "sha256": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+          "score": 0.01639344262295082,
+          "text_rank": 1
+        },
+        {
+          "file": "github-git-cheat-sheet.pdf",
+          "page": 1,
+          "sha256": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+          "score": 0.016129032258064516,
+          "text_rank": 2
+        }
+      ]
+    },
+    {
+      "id": "I2",
+      "method": "crop",
+      "ms": 21.27,
+      "hit_rank": 1,
+      "hits": [
+        {
+          "file": "github-git-cheat-sheet.pdf",
+          "page": 2,
+          "sha256": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+          "score": 0.01639344262295082,
+          "visual_rank": 1,
+          "matched_points": 21
+        }
+      ]
+    },
+    {
+      "id": "I2",
+      "method": "fusion",
+      "ms": 22.75,
+      "hit_rank": 1,
+      "hits": [
+        {
+          "file": "github-git-cheat-sheet.pdf",
+          "page": 2,
+          "sha256": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+          "score": 0.03278688524590164,
+          "text_rank": 1,
+          "visual_rank": 1,
+          "matched_points": 21
+        },
+        {
+          "file": "github-git-cheat-sheet.pdf",
+          "page": 1,
+          "sha256": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+          "score": 0.016129032258064516,
+          "text_rank": 2
+        }
+      ]
+    },
+    {
+      "id": "I3",
+      "method": "text",
+      "ms": 0.07,
+      "hit_rank": 1,
+      "hits": [
+        {
+          "file": "support-profiles.pdf",
+          "page": 1,
+          "sha256": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91",
+          "score": 0.01639344262295082,
+          "text_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "I3",
+      "method": "crop",
+      "ms": 32.24,
+      "hit_rank": 1,
+      "hits": [
+        {
+          "file": "support-profiles.pdf",
+          "page": 1,
+          "sha256": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91",
+          "score": 0.01639344262295082,
+          "visual_rank": 1,
+          "matched_points": 108
+        }
+      ]
+    },
+    {
+      "id": "I3",
+      "method": "fusion",
+      "ms": 35.39,
+      "hit_rank": 1,
+      "hits": [
+        {
+          "file": "support-profiles.pdf",
+          "page": 1,
+          "sha256": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91",
+          "score": 0.03278688524590164,
+          "text_rank": 1,
+          "visual_rank": 1,
+          "matched_points": 108
+        }
+      ]
+    },
+    {
+      "id": "I4",
+      "method": "text",
+      "ms": 0.06,
+      "hit_rank": null,
+      "hits": []
+    },
+    {
+      "id": "I4",
+      "method": "crop",
+      "ms": 35.34,
+      "hit_rank": 1,
+      "hits": [
+        {
+          "file": "support-profiles.pdf",
+          "page": 2,
+          "sha256": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91",
+          "score": 0.01639344262295082,
+          "visual_rank": 1,
+          "matched_points": 107
+        }
+      ]
+    },
+    {
+      "id": "I4",
+      "method": "fusion",
+      "ms": 34.78,
+      "hit_rank": 1,
+      "hits": [
+        {
+          "file": "support-profiles.pdf",
+          "page": 2,
+          "sha256": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91",
+          "score": 0.01639344262295082,
+          "visual_rank": 1,
+          "matched_points": 107
+        }
+      ]
+    }
+  ],
+  "setup_ms": 5306.99,
+  "media_hashes": {
+    "github-git-cheat-sheet.pdf": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+    "remote-error.png": "87a517bc3386ed894f80f895948d071ec2f2647679b5acbac14f8f02cbbe2fcc",
+    "support-profiles.pdf": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91"
+  }
+}

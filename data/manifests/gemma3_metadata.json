@@ -1,0 +1,43 @@
+{
+  "repo": "unsloth/gemma-3-4b-it",
+  "revision": "bf46152c47f5dd20b896357cb51abc4c03b8ee8c",
+  "source_gguf_sha256": "aeda25e63ebd698fab8638ffb778e68bed908b960d39d0becc650fa981609d25",
+  "metadata": {
+    "chat_template.jinja": [
+      1532,
+      "7de1c58e208eda46e9c7f86397df37ec49883aeece39fb961e0a6b24088dd3c4"
+    ],
+    "chat_template.json": [
+      1615,
+      "fe16baf728db49457cde32802cd7efc0ac8a7a9877dbe22fe3322b2d9dc6ccd9"
+    ],
+    "config.json": [
+      1659,
+      "6bed1ab02267c629a6937cf021c0c7bee97b5e2131d5c262e338aeac794db4df"
+    ],
+    "generation_config.json": [
+      210,
+      "031fdd1faee68cf7e0cafd12203a08f51f86abd82877a401fc8dafad7b2f7b5c"
+    ],
+    "preprocessor_config.json": [
+      570,
+      "f688d6bb20c5017601c4011de7ca656da8485b540b05013efdaf986c0fcc918d"
+    ],
+    "processor_config.json": [
+      70,
+      "3ffd5f11778dc73e2b69b3c00535e4121e1badf7018136263cd17b5b34fbaa53"
+    ],
+    "special_tokens_map.json": [
+      670,
+      "45a857d8a2495d0be30a5d2d6de03278195eb028b6e0b8efc248bfa697d65f05"
+    ],
+    "tokenizer.json": [
+      33384568,
+      "4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795"
+    ],
+    "tokenizer_config.json": [
+      1158492,
+      "8925eabb556c1897ca1bed405f0612e735a56afcd4d77e76eb90fd771e706f9c"
+    ]
+  }
+}

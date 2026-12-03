@@ -1,0 +1,166 @@
+{
+  "model": "local Gemma 3 4B",
+  "revision": "8224c196167f3b69d2471aa8eb61beffd0a7fba49491cd236a6e278a7bfdc614",
+  "setup_ms": 21421.82,
+  "provider_requests": 0,
+  "billed_cost": null,
+  "label_sha256": "dc1ce696985e5618b1cbd0c0867f56b2617fb1f2862f7d526db5981f786d054e",
+  "runs": [
+    {
+      "id": "S1",
+      "ms": 516191.15,
+      "hit_rank": null,
+      "hits": [
+        {
+          "chunk_id": "en-testing-your-ssh-connection:1920",
+          "doc_id": "en-testing-your-ssh-connection",
+          "section": "Testing your SSH connection",
+          "language": "en",
+          "source_url": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection",
+          "revision": "sha256:24bda890c1cf32252a44d3338e0f15d05ae41adfd193521b0f5485ee4025977a",
+          "content_sha256": "ecc2b38b16585a00cab608de28a43e42e24c5fef837fa780c0d1b7bc6b4274b8",
+          "start": 1920,
+          "end": 2520,
+          "text": "dmitted failure to sign](/en/authentication/troubleshooting-ssh/error-agent-admitted-failure-to-sign).\n\n   **End of Linux instructions**\n\n   > [!NOTE]\n   > The remote command should exit with code 1.\n\n4. Verify that the resulting message contains your username. If you receive a \"permission denied\" message, see [Error: Permission denied (publickey)](/en/authentication/troubleshooting-ssh/error-permission-denied-publickey).\n\n> [!TIP] If you are accessing GitHub at a different domain such as `octocorp.ghe.com`, then you need to replace `git@github.com` with `octocorp@octocorp.ghe.com`.\n>\n> ```she",
+          "rank": 1,
+          "strategy": "bm25",
+          "score_type": "bm25",
+          "score": 9.795878400066005,
+          "bm25_score": 9.795878400066005
+        },
+        {
+          "chunk_id": "en-checking-for-existing-ssh-keys:1440",
+          "doc_id": "en-checking-for-existing-ssh-keys",
+          "section": "Checking for existing SSH keys",
+          "language": "en",
+          "source_url": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/checking-for-existing-ssh-keys",
+          "revision": "sha256:e525dbfa6f75316b159e7eca266ae61cf6358ee3b48286a3fe30a38989c06a92",
+          "content_sha256": "444d7113c517ec309a05bc8a92957c80cce7268c95acb678f06515ca29ac62f8",
+          "start": 1440,
+          "end": 2040,
+          "text": "cdsa.pub*\n\n   * *id\\_ed25519.pub*\n   > [!TIP]\n   > If you receive an error that *\\~/.ssh* doesn't exist, you do not have an existing SSH key pair in the default location. You can create a new SSH key pair in the next step.\n\n4. Either generate a new SSH key or upload an existing key.\n   * If you don't have a supported public and private key pair, or don't wish to use any that are available, generate a new SSH key.\n   * If you see an existing public and private key pair listed (for example, *id\\_rsa.pub* and *id\\_rsa*) that you would like to use to connect to GitHub, you can add the key to the s",
+          "rank": 2,
+          "strategy": "bm25",
+          "score_type": "bm25",
+          "score": 9.661701842822838,
+          "bm25_score": 9.661701842822838
+        },
+        {
+          "chunk_id": "en-checking-for-existing-ssh-keys:960",
+          "doc_id": "en-checking-for-existing-ssh-keys",
+          "section": "Checking for existing SSH keys",
+          "language": "en",
+          "source_url": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/checking-for-existing-ssh-keys",
+          "revision": "sha256:e525dbfa6f75316b159e7eca266ae61cf6358ee3b48286a3fe30a38989c06a92",
+          "content_sha256": "444d7113c517ec309a05bc8a92957c80cce7268c95acb678f06515ca29ac62f8",
+          "start": 960,
+          "end": 1560,
+          "text": "ed to be upgraded in order to use SHA-2 signatures.\n\n1. Open Terminal (macOS) / Terminal (Linux) / Git Bash (Windows).\n\n2. Enter `ls -al ~/.ssh` to see if existing SSH keys are present.\n\n   ```shell\n   $ ls -al ~/.ssh\n   # Lists the files in your .ssh directory, if they exist\n   ```\n\n3. Check the directory listing to see if you already have a public SSH key. By default, the filenames of supported public keys for GitHub are one of the following.\n   * *id\\_rsa.pub*\n\n   * *id\\_ecdsa.pub*\n\n   * *id\\_ed25519.pub*\n   > [!TIP]\n   > If you receive an error that *\\~/.ssh* doesn't exist, you do not have",
+          "rank": 3,
+          "strategy": "bm25",
+          "score_type": "bm25",
+          "score": 9.399804899671105,
+          "bm25_score": 9.399804899671105
+        }
+      ]
+    }
+  ],
+  "observation": {
+    "sha256": "87a517bc3386ed894f80f895948d071ec2f2647679b5acbac14f8f02cbbe2fcc",
+    "ocr": [
+      {
+        "text": "Git Bash",
+        "confidence": 0.9488376379013062,
+        "bbox": [
+          22.0,
+          20.0,
+          119.0,
+          39.0
+        ]
+      },
+      {
+        "text": "demo",
+        "confidence": 0.9969333708286285,
+        "bbox": [
+          203.0,
+          21.0,
+          252.0,
+          40.0
+        ]
+      },
+      {
+        "text": "$",
+        "confidence": 0.9864887595176697,
+        "bbox": [
+          22.0,
+          63.0,
+          52.0,
+          84.0
+        ]
+      },
+      {
+        "text": "git",
+        "confidence": 0.9987035791079203,
+        "bbox": [
+          45.0,
+          63.0,
+          87.0,
+          85.0
+        ]
+      },
+      {
+        "text": ": remote add origin https://example.invalid/demo.git",
+        "confidence": 0.9957233231801254,
+        "bbox": [
+          81.0,
+          61.0,
+          731.0,
+          86.0
+        ]
+      },
+      {
+        "text": "error:",
+        "confidence": 0.864934245745341,
+        "bbox": [
+          24.0,
+          112.0,
+          112.0,
+          125.0
+        ]
+      },
+      {
+        "text": "remote origin already",
+        "confidence": 0.9569176378704253,
+        "bbox": [
+          115.0,
+          104.0,
+          408.0,
+          130.0
+        ]
+      },
+      {
+        "text": "exists.",
+        "confidence": 0.9990368740899223,
+        "bbox": [
+          421.0,
+          107.0,
+          513.0,
+          126.0
+        ]
+      }
+    ],
+    "rows": [
+      "Git Bash demo",
+      "$ git : remote add origin https://example.invalid/demo.git",
+      "error: remote origin already exists."
+    ],
+    "visual_observation": "nowz amenly offline all' করেছিলাম\n  ... rial-  even golē  (– to)  t\ns{-r/ـ momentـ|}//as\n  ^\n z tau",
+    "search_text": "error: remote origin already exists.\nnowz amenly offline all' করেছিলাম\n  ... rial-  even golē  (– to)  t\ns{-r/ـ momentـ|}//as\n  ^\n z tau"
+  },
+  "reply": {
+    "answer": null,
+    "reason": "Missing or invalid source quote.",
+    "raw": "ivo  continued to cadeson\n\nige 117.  ot覆        O 309k, r,* s'aughton,         r 발  विـ  전-e-이   *   3  *\n容  out the     \n\n\n  อ    La\n    \n\n이  the\n   de with 30  אז, H+0, S` ing \"z' are er-1\" 비와 the 수복상   이.\n\n--su โ ป pan      \n\n      \" k.  \n    \""
+  },
+  "reply_ms": 489756.63
+}

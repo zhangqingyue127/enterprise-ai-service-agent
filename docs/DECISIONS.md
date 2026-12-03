@@ -1,5 +1,41 @@
 # Architecture decisions
 
+## V3 local inference and media evidence
+
+Use the official BAAI dense encoder with normalized CLS vectors and optionally
+score its top twelve passages with the multilingual cross-encoder on the
+original question. The approved weights are pinned to publisher revisions.
+Windows' commit limit made concurrent writable mappings impractical. The
+inference-only CPU path uses read-only file views and assigns verified tensors
+to empty model structures. Keep Hub requests out of model construction.
+
+Use pdfplumber and local OCR for citable regions. PDF coordinates are points
+from the top-left, with one-based page numbers; screenshot OCR boxes are pixels.
+Poppler bounds the raster dimension. For page matching, use geometric feature
+matches for image crops and reciprocal-rank fusion with lexical page results.
+Visual-language inference is a separate opt-in path because its CPU cost is
+substantially higher. The visual model reads only local pixels and text.
+Ticket creation continues through the service desk's approval and replay checks.
+
+## M14 baseline comparison
+
+Keep both languages eligible for every query and fix passage windows and top-k
+across conditions. A caller can supply a translation explicitly. Use a separate
+CLI command so the English applications retain their original tokenizer and
+indexes. Rebuild these small experimental indexes in memory from verified
+article bytes. Select the English encoder only on request. Keep the original
+question available to future fusion experiments because translation lost a
+rank-one dense hit on the credentials case.
+
+## M13 bilingual corpus boundary
+
+Use six public GitHub Docs snapshots as a separate V3 development corpus.
+Choose a single article language per topic so that a same-language translation
+cannot satisfy the positive smoke cases. Pin the rendered source bytes by
+hash because the published pages do not identify a deployment commit.
+Store normalized articles under `data/m13/` and answer labels only under
+`evaluation/`. The V1 and V2 indexes retain their original inputs.
+
 ## M10–M12 deployment defaults
 
 Serve full, uncompressed lexical excerpts by default. Compression lost registered

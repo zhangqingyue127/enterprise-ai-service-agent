@@ -91,6 +91,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     workflow_cli.register(commands)
     manual = commands.add_parser("manual-search", help="Retrieve adaptive local Git manual evidence.")
     manual.add_argument("--question", required=True)
+    bilingual = commands.add_parser("bilingual-search", help="Search the M13 English and Chinese evidence.")
+    bilingual.add_argument("--question", required=True)
+    bilingual.add_argument("--translation", help="Search with this supplied translation of the question.")
+    bilingual.add_argument("--top-k", type=int, default=3)
+    from enterprise_agent.rag.bilingual import STRATEGIES as bilingual_strategies
+    bilingual.add_argument("--strategy", choices=bilingual_strategies, default="bm25")
+    bilingual.add_argument("--answer-language", choices=("English", "Chinese"),
+                           help="Generate a local answer and validate its source quote using the prepared Gemma model.")
     check = commands.add_parser("doctor", help="Check the local package and offline provider.")
     check.add_argument("--env-file", type=Path, help="Read provider configuration from this file.")
     inspect = commands.add_parser("inspect-fixtures", help="Preview local synthetic documents and citations.")
@@ -137,6 +145,19 @@ def main(argv: Sequence[str] | None = None) -> int:
     for command in (retrieve, ask, tool, agent):
         command.add_argument("--strategy", choices=STRATEGIES, default="dense", help="Local retrieval method.")
     args = parser.parse_args(argv)
+    if args.command == "bilingual-search":
+        from enterprise_agent.rag.bilingual import BilingualSearch
+        try:
+            result = BilingualSearch(strategy=args.strategy).search(args.question, args.top_k, translation=args.translation)
+            if args.answer_language and result["passages"]:
+                from enterprise_agent.rag.local_vision import LocalVision
+                result["reply"] = LocalVision().answer(args.question, result["passages"], args.answer_language)
+            ascii_only = (sys.stdout.encoding or "").lower() not in {"utf-8", "utf8"}
+            print(json.dumps(result, ensure_ascii=ascii_only, indent=2))
+            return 0
+        except (ValueError, OSError, KeyError, ImportError) as exc:
+            print(f"Bilingual lookup failed: {exc}", file=sys.stderr)
+            return 1
     if args.command == "manual-search":
         from enterprise_agent.rag.adaptive import AdaptiveManualSearch
         try:

@@ -1,5 +1,30 @@
 # Enterprise AI Service Agent
 
+The [V3 walkthrough and evaluation](docs/V3_MULTIMODAL.md) cover local
+cross-language search, PDF citations, screenshot diagnosis and page-image
+retrieval. For the interactive demo, choose **Document and screenshot search**
+in the Streamlit workspace selector.
+
+Search the bilingual corpus locally. The default BM25 path takes an English
+or Chinese question and an optional translation supplied by the caller:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m enterprise_agent.cli bilingual-search --question 'Where are credentials stored on macOS?' --translation 'macOS 的凭据存储在哪里？' --top-k 1
+```
+
+Each result includes the original passage, language, published URL, snapshot
+revision and character interval. For the measured effect of supplying a
+translation, see the [M14 paired retrieval experiment](docs/RETRIEVAL_REPORT.md#m14-cross-language-development-baselines).
+
+V3 starts with a six-article English and Chinese GitHub Docs corpus. The
+[M13 review packet](docs/DATA_REPORT.md#m13-bilingual-development-corpus)
+links the sources and eight development questions. Verify the documents and
+their reference passages offline from the project root:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/check_m13.py
+```
+
 The [V2 experiment report and API demo](docs/V2_EXPERIMENTS.md) cover 105 Git
 manuals, paired retrieval policies, fault handling and a measured local FastAPI service.
 

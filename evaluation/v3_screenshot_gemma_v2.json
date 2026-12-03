@@ -1,0 +1,167 @@
+{
+  "model": "local Gemma 3 4B",
+  "revision": "8224c196167f3b69d2471aa8eb61beffd0a7fba49491cd236a6e278a7bfdc614-rms-v2",
+  "setup_ms": 27880.2,
+  "complete": true,
+  "provider_requests": 0,
+  "billed_cost": null,
+  "label_sha256": "dc1ce696985e5618b1cbd0c0867f56b2617fb1f2862f7d526db5981f786d054e",
+  "runs": [
+    {
+      "id": "S1",
+      "ms": 478215.95,
+      "hit_rank": 1,
+      "hits": [
+        {
+          "chunk_id": "zh-managing-remote-repositories:480",
+          "doc_id": "zh-managing-remote-repositories",
+          "section": "管理远程仓库",
+          "language": "zh",
+          "source_url": "https://docs.github.com/zh/get-started/git-basics/managing-remote-repositories",
+          "revision": "sha256:c4fe7c7045c1d74ef84e5ad920e312907d9fed6539536a4cd0b1a21cf4d56e1a",
+          "content_sha256": "f7da463aed79ea5b6d9282d2b207bd8c655a4f351592c063c729960aecdce766",
+          "start": 480,
+          "end": 1080,
+          "text": "的详细信息，请参阅 [关于远程仓库](/zh/get-started/git-basics/about-remote-repositories)。\n\n### 故障排除：远程原点已存在\n\n此错误消息表示您尝试添加的远程与本地仓库中的远程名称相同。\n\n```shell\n$ git remote add origin https://github.com/octocat/Spoon-Knife.git\n> fatal: remote origin already exists.\n```\n\n若要解决此问题，可以：\n\n* 为新的远程设备使用不同的名称。\n* 在添加新的远程之前，重命名现有的远程仓库。 有关详细信息，请参阅下面的[重命名远程仓库](#renaming-a-remote-repository)。\n* 在添加新的远程之前，删除现有的远程仓库。 有关详细信息，请参阅下面的[删除远程仓库](#removing-a-remote-repository)。\n\n## 更改远程仓库的 URL\n\n`git remote set-url` 命令更改现有的远程存储库 URL。\n\n> [!TIP]\n> 有关 HTTPS 和 SSH URL 之间区别的信息，请参阅 [关于远程仓库](/zh/get-started/git-basics/about-remote-repositories)。\n\n`git ",
+          "rank": 1,
+          "strategy": "bm25",
+          "score_type": "bm25",
+          "score": 7.858999860929695,
+          "bm25_score": 7.858999860929695
+        },
+        {
+          "chunk_id": "zh-managing-remote-repositories:4800",
+          "doc_id": "zh-managing-remote-repositories",
+          "section": "管理远程仓库",
+          "language": "zh",
+          "source_url": "https://docs.github.com/zh/get-started/git-basics/managing-remote-repositories",
+          "revision": "sha256:c4fe7c7045c1d74ef84e5ad920e312907d9fed6539536a4cd0b1a21cf4d56e1a",
+          "content_sha256": "f7da463aed79ea5b6d9282d2b207bd8c655a4f351592c063c729960aecdce766",
+          "start": 4800,
+          "end": 5400,
+          "text": "NER/REPOSITORY.git (push)\n> destination  https://github.com/FORKER/REPOSITORY.git (fetch)\n> destination  https://github.com/FORKER/REPOSITORY.git (push)\n\n$ git remote rm destination\n# Remove remote\n$ git remote -v\n# Verify it's gone\n> origin  https://github.com/OWNER/REPOSITORY.git (fetch)\n> origin  https://github.com/OWNER/REPOSITORY.git (push)\n```\n\n> [!NOTE]\n> `git remote rm` 不会从服务器中删除远程存储库。 它只是从本地存储库中删除远程及其引用。\n\n### 故障排除：无法删除配置节 'remote.\\[name]'\n\n此错误表示您尝试删除的远程不存在：\n\n```shell\n$ git remote rm sofake\n> error: Could not remove config section 'remote.sofake'\n```\n\n检查您是否正确键入了远程名称。\n\n## 延伸阅读\n\n* [_《Pro",
+          "rank": 2,
+          "strategy": "bm25",
+          "score_type": "bm25",
+          "score": 5.877311830473292,
+          "bm25_score": 5.877311830473292
+        },
+        {
+          "chunk_id": "en-checking-for-existing-ssh-keys:960",
+          "doc_id": "en-checking-for-existing-ssh-keys",
+          "section": "Checking for existing SSH keys",
+          "language": "en",
+          "source_url": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/checking-for-existing-ssh-keys",
+          "revision": "sha256:e525dbfa6f75316b159e7eca266ae61cf6358ee3b48286a3fe30a38989c06a92",
+          "content_sha256": "444d7113c517ec309a05bc8a92957c80cce7268c95acb678f06515ca29ac62f8",
+          "start": 960,
+          "end": 1560,
+          "text": "ed to be upgraded in order to use SHA-2 signatures.\n\n1. Open Terminal (macOS) / Terminal (Linux) / Git Bash (Windows).\n\n2. Enter `ls -al ~/.ssh` to see if existing SSH keys are present.\n\n   ```shell\n   $ ls -al ~/.ssh\n   # Lists the files in your .ssh directory, if they exist\n   ```\n\n3. Check the directory listing to see if you already have a public SSH key. By default, the filenames of supported public keys for GitHub are one of the following.\n   * *id\\_rsa.pub*\n\n   * *id\\_ecdsa.pub*\n\n   * *id\\_ed25519.pub*\n   > [!TIP]\n   > If you receive an error that *\\~/.ssh* doesn't exist, you do not have",
+          "rank": 3,
+          "strategy": "bm25",
+          "score_type": "bm25",
+          "score": 5.445284146133487,
+          "bm25_score": 5.445284146133487
+        }
+      ]
+    }
+  ],
+  "observation": {
+    "sha256": "87a517bc3386ed894f80f895948d071ec2f2647679b5acbac14f8f02cbbe2fcc",
+    "ocr": [
+      {
+        "text": "Git Bash",
+        "confidence": 0.9488376379013062,
+        "bbox": [
+          22.0,
+          20.0,
+          119.0,
+          39.0
+        ]
+      },
+      {
+        "text": "demo",
+        "confidence": 0.9969333708286285,
+        "bbox": [
+          203.0,
+          21.0,
+          252.0,
+          40.0
+        ]
+      },
+      {
+        "text": "$",
+        "confidence": 0.9864887595176697,
+        "bbox": [
+          22.0,
+          63.0,
+          52.0,
+          84.0
+        ]
+      },
+      {
+        "text": "git",
+        "confidence": 0.9987035791079203,
+        "bbox": [
+          45.0,
+          63.0,
+          87.0,
+          85.0
+        ]
+      },
+      {
+        "text": ": remote add origin https://example.invalid/demo.git",
+        "confidence": 0.9957233231801254,
+        "bbox": [
+          81.0,
+          61.0,
+          731.0,
+          86.0
+        ]
+      },
+      {
+        "text": "error:",
+        "confidence": 0.864934245745341,
+        "bbox": [
+          24.0,
+          112.0,
+          112.0,
+          125.0
+        ]
+      },
+      {
+        "text": "remote origin already",
+        "confidence": 0.9569176378704253,
+        "bbox": [
+          115.0,
+          104.0,
+          408.0,
+          130.0
+        ]
+      },
+      {
+        "text": "exists.",
+        "confidence": 0.9990368740899223,
+        "bbox": [
+          421.0,
+          107.0,
+          513.0,
+          126.0
+        ]
+      }
+    ],
+    "rows": [
+      "Git Bash demo",
+      "$ git : remote add origin https://example.invalid/demo.git",
+      "error: remote origin already exists."
+    ],
+    "visual_observation": "error: remote origin already exists.",
+    "search_text": "error: remote origin already exists.\nerror: remote origin already exists."
+  },
+  "reply": {
+    "answer": null,
+    "reason": "Missing or invalid source quote.",
+    "raw": "```"
+  },
+  "reply_ms": 305007.26
+}

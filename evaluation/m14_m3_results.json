@@ -1,0 +1,508 @@
+{
+  "input_hashes": {
+    "m13_sources.json": "9723627029b8b5a29ed53f4687b001792d956c43ac54f2a13c733d390a4049e6",
+    "m13_dev.json": "652c7cdc56eeb7f6ed31275b64914f8cc53c659f75e5a3514ab7574fbbdc2d60",
+    "m14_translations.json": "2bab5ef29258ae251975b386f349deb6757056a6f8d1a87dc314d1cea7109043"
+  },
+  "strategy": "m3",
+  "top_k": 3,
+  "passage_count": 41,
+  "runs": [
+    {
+      "id": "M13-01",
+      "query_language": "zh",
+      "query_mode": "original",
+      "search_text": "我用 SSH 测试与 GitHub 的连接，已经看到了成功认证的问候。按文档说明，远程命令预期返回哪个退出码？",
+      "answerable": true,
+      "evidence_rank": 1,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "en-testing-your-ssh-connection",
+          "start": 1920,
+          "end": 2520,
+          "score": 0.6923418641090393
+        },
+        {
+          "rank": 2,
+          "doc_id": "zh-managing-remote-repositories",
+          "start": 1920,
+          "end": 2520,
+          "score": 0.6535114049911499
+        },
+        {
+          "rank": 3,
+          "doc_id": "zh-managing-remote-repositories",
+          "start": 2400,
+          "end": 3000,
+          "score": 0.6513180732727051
+        }
+      ]
+    },
+    {
+      "id": "M13-01",
+      "query_language": "zh",
+      "query_mode": "supplied_translation",
+      "search_text": "I tested my SSH connection to GitHub and already saw a greeting confirming successful authentication. According to the documentation, which exit code should the remote command return?",
+      "answerable": true,
+      "evidence_rank": 1,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "en-testing-your-ssh-connection",
+          "start": 1920,
+          "end": 2520,
+          "score": 0.6963504552841187
+        },
+        {
+          "rank": 2,
+          "doc_id": "zh-managing-remote-repositories",
+          "start": 1920,
+          "end": 2520,
+          "score": 0.6464398503303528
+        },
+        {
+          "rank": 3,
+          "doc_id": "en-testing-your-ssh-connection",
+          "start": 960,
+          "end": 1560,
+          "score": 0.6454564332962036
+        }
+      ]
+    },
+    {
+      "id": "M13-02",
+      "query_language": "zh",
+      "query_mode": "original",
+      "search_text": "生成新密钥前，应该输入哪条命令列出默认 SSH 目录中的文件，包括隐藏项？",
+      "answerable": true,
+      "evidence_rank": 1,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "en-checking-for-existing-ssh-keys",
+          "start": 960,
+          "end": 1560,
+          "score": 0.5943900346755981
+        },
+        {
+          "rank": 2,
+          "doc_id": "zh-managing-remote-repositories",
+          "start": 960,
+          "end": 1560,
+          "score": 0.5828033685684204
+        },
+        {
+          "rank": 3,
+          "doc_id": "zh-managing-remote-repositories",
+          "start": 2400,
+          "end": 3000,
+          "score": 0.5716571807861328
+        }
+      ]
+    },
+    {
+      "id": "M13-02",
+      "query_language": "zh",
+      "query_mode": "supplied_translation",
+      "search_text": "Before generating a new key, what command should I enter to list the files in the default SSH directory, including hidden entries?",
+      "answerable": true,
+      "evidence_rank": 1,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "en-checking-for-existing-ssh-keys",
+          "start": 960,
+          "end": 1560,
+          "score": 0.6074883937835693
+        },
+        {
+          "rank": 2,
+          "doc_id": "en-checking-for-existing-ssh-keys",
+          "start": 1440,
+          "end": 2040,
+          "score": 0.6046605706214905
+        },
+        {
+          "rank": 3,
+          "doc_id": "en-checking-for-existing-ssh-keys",
+          "start": 0,
+          "end": 600,
+          "score": 0.571819543838501
+        }
+      ]
+    },
+    {
+      "id": "M13-03",
+      "query_language": "zh",
+      "query_mode": "original",
+      "search_text": "两个分支没有修改同一行。假如一个人编辑了文件，另一个人删除了它，合并时还可能冲突吗？",
+      "answerable": true,
+      "evidence_rank": 2,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "en-about-merge-conflicts",
+          "start": 480,
+          "end": 1080,
+          "score": 0.5651118159294128
+        },
+        {
+          "rank": 2,
+          "doc_id": "en-about-merge-conflicts",
+          "start": 0,
+          "end": 600,
+          "score": 0.5551909804344177
+        },
+        {
+          "rank": 3,
+          "doc_id": "en-about-merge-conflicts",
+          "start": 960,
+          "end": 1560,
+          "score": 0.5244922637939453
+        }
+      ]
+    },
+    {
+      "id": "M13-03",
+      "query_language": "zh",
+      "query_mode": "supplied_translation",
+      "search_text": "Two branches did not change the same line. If one person edited a file and another deleted it, can merging still cause a conflict?",
+      "answerable": true,
+      "evidence_rank": 1,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "en-about-merge-conflicts",
+          "start": 0,
+          "end": 600,
+          "score": 0.6406615376472473
+        },
+        {
+          "rank": 2,
+          "doc_id": "en-about-merge-conflicts",
+          "start": 480,
+          "end": 1080,
+          "score": 0.6354930400848389
+        },
+        {
+          "rank": 3,
+          "doc_id": "en-about-merge-conflicts",
+          "start": 960,
+          "end": 1560,
+          "score": 0.5921334624290466
+        }
+      ]
+    },
+    {
+      "id": "M13-04",
+      "query_language": "en",
+      "query_mode": "original",
+      "search_text": "If I remove a remote from my local clone, what happens to the hosted repository?",
+      "answerable": true,
+      "evidence_rank": 2,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "zh-managing-remote-repositories",
+          "start": 4800,
+          "end": 5400,
+          "score": 0.5953654646873474
+        },
+        {
+          "rank": 2,
+          "doc_id": "zh-managing-remote-repositories",
+          "start": 4320,
+          "end": 4920,
+          "score": 0.5674570798873901
+        },
+        {
+          "rank": 3,
+          "doc_id": "zh-managing-remote-repositories",
+          "start": 480,
+          "end": 1080,
+          "score": 0.5647194385528564
+        }
+      ]
+    },
+    {
+      "id": "M13-04",
+      "query_language": "en",
+      "query_mode": "supplied_translation",
+      "search_text": "如果我从本地克隆中移除一个远程仓库，托管的仓库会怎么样？",
+      "answerable": true,
+      "evidence_rank": 1,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "zh-managing-remote-repositories",
+          "start": 4320,
+          "end": 4920,
+          "score": 0.5965447425842285
+        },
+        {
+          "rank": 2,
+          "doc_id": "zh-managing-remote-repositories",
+          "start": 0,
+          "end": 600,
+          "score": 0.5831854343414307
+        },
+        {
+          "rank": 3,
+          "doc_id": "zh-managing-remote-repositories",
+          "start": 480,
+          "end": 1080,
+          "score": 0.5811787843704224
+        }
+      ]
+    },
+    {
+      "id": "M13-05",
+      "query_language": "en",
+      "query_mode": "original",
+      "search_text": "On a Mac, where does Git Credential Manager keep credentials after successful HTTPS authentication?",
+      "answerable": true,
+      "evidence_rank": 2,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "zh-caching-your-github-credentials-in-git",
+          "start": 480,
+          "end": 1080,
+          "score": 0.6927435994148254
+        },
+        {
+          "rank": 2,
+          "doc_id": "zh-caching-your-github-credentials-in-git",
+          "start": 1440,
+          "end": 2040,
+          "score": 0.6916872262954712
+        },
+        {
+          "rank": 3,
+          "doc_id": "zh-caching-your-github-credentials-in-git",
+          "start": 960,
+          "end": 1560,
+          "score": 0.6911662817001343
+        }
+      ]
+    },
+    {
+      "id": "M13-05",
+      "query_language": "en",
+      "query_mode": "supplied_translation",
+      "search_text": "在 Mac 上，通过 HTTPS 成功验证身份后，Git 凭据管理器把凭据存在哪里？",
+      "answerable": true,
+      "evidence_rank": 2,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "zh-caching-your-github-credentials-in-git",
+          "start": 480,
+          "end": 1080,
+          "score": 0.7681283950805664
+        },
+        {
+          "rank": 2,
+          "doc_id": "zh-caching-your-github-credentials-in-git",
+          "start": 1440,
+          "end": 2040,
+          "score": 0.7487169504165649
+        },
+        {
+          "rank": 3,
+          "doc_id": "zh-caching-your-github-credentials-in-git",
+          "start": 3840,
+          "end": 4440,
+          "score": 0.7385357618331909
+        }
+      ]
+    },
+    {
+      "id": "M13-06",
+      "query_language": "en",
+      "query_mode": "original",
+      "search_text": "I changed my Git author name today. Which commits will show the change?",
+      "answerable": true,
+      "evidence_rank": 1,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "zh-setting-your-username-in-git",
+          "start": 0,
+          "end": 600,
+          "score": 0.5750771760940552
+        },
+        {
+          "rank": 2,
+          "doc_id": "zh-caching-your-github-credentials-in-git",
+          "start": 3840,
+          "end": 4440,
+          "score": 0.5310043096542358
+        },
+        {
+          "rank": 3,
+          "doc_id": "zh-caching-your-github-credentials-in-git",
+          "start": 1440,
+          "end": 2040,
+          "score": 0.5300153493881226
+        }
+      ]
+    },
+    {
+      "id": "M13-06",
+      "query_language": "en",
+      "query_mode": "supplied_translation",
+      "search_text": "我今天更改了 Git 作者姓名。哪些提交会体现这个变更？",
+      "answerable": true,
+      "evidence_rank": 1,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "zh-setting-your-username-in-git",
+          "start": 0,
+          "end": 600,
+          "score": 0.6513162851333618
+        },
+        {
+          "rank": 2,
+          "doc_id": "zh-setting-your-username-in-git",
+          "start": 480,
+          "end": 898,
+          "score": 0.590691328048706
+        },
+        {
+          "rank": 3,
+          "doc_id": "zh-caching-your-github-credentials-in-git",
+          "start": 1440,
+          "end": 2040,
+          "score": 0.5868077278137207
+        }
+      ]
+    },
+    {
+      "id": "M13-07",
+      "query_language": "zh",
+      "query_mode": "original",
+      "search_text": "我们公司的内部政策规定开发人员每隔多少天必须更换一次 SSH 密钥？",
+      "answerable": false,
+      "evidence_rank": null,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "en-checking-for-existing-ssh-keys",
+          "start": 480,
+          "end": 1080,
+          "score": 0.5664962530136108
+        },
+        {
+          "rank": 2,
+          "doc_id": "zh-managing-remote-repositories",
+          "start": 960,
+          "end": 1560,
+          "score": 0.5563907623291016
+        },
+        {
+          "rank": 3,
+          "doc_id": "zh-managing-remote-repositories",
+          "start": 2400,
+          "end": 3000,
+          "score": 0.5428149700164795
+        }
+      ]
+    },
+    {
+      "id": "M13-07",
+      "query_language": "zh",
+      "query_mode": "supplied_translation",
+      "search_text": "Under our company's internal policy, after how many days must developers replace their SSH keys?",
+      "answerable": false,
+      "evidence_rank": null,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "en-checking-for-existing-ssh-keys",
+          "start": 480,
+          "end": 1080,
+          "score": 0.5613406896591187
+        },
+        {
+          "rank": 2,
+          "doc_id": "en-checking-for-existing-ssh-keys",
+          "start": 1440,
+          "end": 2040,
+          "score": 0.512149453163147
+        },
+        {
+          "rank": 3,
+          "doc_id": "en-checking-for-existing-ssh-keys",
+          "start": 0,
+          "end": 600,
+          "score": 0.5048269033432007
+        }
+      ]
+    },
+    {
+      "id": "M13-08",
+      "query_language": "en",
+      "query_mode": "original",
+      "search_text": "What author name is currently configured in my local checkout?",
+      "answerable": false,
+      "evidence_rank": null,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "zh-setting-your-username-in-git",
+          "start": 480,
+          "end": 898,
+          "score": 0.44791340827941895
+        },
+        {
+          "rank": 2,
+          "doc_id": "zh-caching-your-github-credentials-in-git",
+          "start": 1440,
+          "end": 2040,
+          "score": 0.4379008412361145
+        },
+        {
+          "rank": 3,
+          "doc_id": "zh-managing-remote-repositories",
+          "start": 2880,
+          "end": 3480,
+          "score": 0.4332315921783447
+        }
+      ]
+    },
+    {
+      "id": "M13-08",
+      "query_language": "en",
+      "query_mode": "supplied_translation",
+      "search_text": "我当前的本地工作副本配置的作者姓名是什么？",
+      "answerable": false,
+      "evidence_rank": null,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "zh-managing-remote-repositories",
+          "start": 3360,
+          "end": 3960,
+          "score": 0.4579828381538391
+        },
+        {
+          "rank": 2,
+          "doc_id": "zh-setting-your-username-in-git",
+          "start": 480,
+          "end": 898,
+          "score": 0.4578009247779846
+        },
+        {
+          "rank": 3,
+          "doc_id": "zh-caching-your-github-credentials-in-git",
+          "start": 1440,
+          "end": 2040,
+          "score": 0.44736725091934204
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "M13-01": "I tested my SSH connection to GitHub and already saw a greeting confirming successful authentication. According to the documentation, which exit code should the remote command return?",
+  "M13-02": "Before generating a new key, what command should I enter to list the files in the default SSH directory, including hidden entries?",
+  "M13-03": "Two branches did not change the same line. If one person edited a file and another deleted it, can merging still cause a conflict?",
+  "M13-04": "如果我从本地克隆中移除一个远程仓库，托管的仓库会怎么样？",
+  "M13-05": "在 Mac 上，通过 HTTPS 成功验证身份后，Git 凭据管理器把凭据存在哪里？",
+  "M13-06": "我今天更改了 Git 作者姓名。哪些提交会体现这个变更？",
+  "M13-07": "Under our company's internal policy, after how many days must developers replace their SSH keys?",
+  "M13-08": "我当前的本地工作副本配置的作者姓名是什么？"
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "M13-01",
+    "query_language": "zh",
+    "question": "我用 SSH 测试与 GitHub 的连接，已经看到了成功认证的问候。按文档说明，远程命令预期返回哪个退出码？",
+    "expected_answer": "预期退出码是 1。",
+    "doc_id": "en-testing-your-ssh-connection",
+    "quote": "The remote command should exit with code 1."
+  },
+  {
+    "id": "M13-02",
+    "query_language": "zh",
+    "question": "生成新密钥前，应该输入哪条命令列出默认 SSH 目录中的文件，包括隐藏项？",
+    "expected_answer": "运行 `ls -al ~/.ssh`。",
+    "doc_id": "en-checking-for-existing-ssh-keys",
+    "quote": "Enter `ls -al ~/.ssh` to see if existing SSH keys are present."
+  },
+  {
+    "id": "M13-03",
+    "query_language": "zh",
+    "question": "两个分支没有修改同一行。假如一个人编辑了文件，另一个人删除了它，合并时还可能冲突吗？",
+    "expected_answer": "可能。一个分支编辑文件而另一个分支删除同一文件，也是常见的合并冲突情形。",
+    "doc_id": "en-about-merge-conflicts",
+    "quote": "or when one person edits a file and another person deletes the same file."
+  },
+  {
+    "id": "M13-04",
+    "query_language": "en",
+    "question": "If I remove a remote from my local clone, what happens to the hosted repository?",
+    "expected_answer": "The local link is removed. The hosted repository still exists.",
+    "doc_id": "zh-managing-remote-repositories",
+    "quote": "从存储库中删除远程 URL 只会取消本地和远程存储库的链接。 它不会删除远程存储库。"
+  },
+  {
+    "id": "M13-05",
+    "query_language": "en",
+    "question": "On a Mac, where does Git Credential Manager keep credentials after successful HTTPS authentication?",
+    "expected_answer": "In the macOS keychain.",
+    "doc_id": "zh-caching-your-github-credentials-in-git",
+    "quote": "验证成功后，您的凭据存储在 macOS 密钥链中，每次克隆 HTTPS URL 时都会使用。"
+  },
+  {
+    "id": "M13-06",
+    "query_language": "en",
+    "question": "I changed my Git author name today. Which commits will show the change?",
+    "expected_answer": "Future commits use the new name. Past commits retain their original name.",
+    "doc_id": "zh-setting-your-username-in-git",
+    "quote": "使用 `git config` 更改与 Git 提交关联的名称仅影响未来的提交，而不会更改用于过去提交的名称。"
+  },
+  {
+    "id": "M13-07",
+    "query_language": "zh",
+    "question": "我们公司的内部政策规定开发人员每隔多少天必须更换一次 SSH 密钥？",
+    "expected_answer": "这些文档没有提供公司的内部密钥轮换周期。需要查询公司政策。",
+    "doc_id": null,
+    "quote": null
+  },
+  {
+    "id": "M13-08",
+    "query_language": "en",
+    "question": "What author name is currently configured in my local checkout?",
+    "expected_answer": "The corpus cannot establish your current setting. Run git config user.name in that checkout to inspect it.",
+    "doc_id": null,
+    "quote": null
+  }
+]

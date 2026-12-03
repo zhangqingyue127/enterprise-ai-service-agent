@@ -1,0 +1,20 @@
+{
+  "retrieval": [
+    {"id":"X1","question":"如果两个分支的合并冲突还没解决，拉取请求页面上的合并按钮会怎样？","doc_id":"en-about-merge-conflicts","quote":"the **Merge pull request** button is deactivated until the conflicts are resolved."},
+    {"id":"X2","question":"2021 年 11 月 2 日之后生成的 RSA 密钥需要哪类签名算法？","doc_id":"en-checking-for-existing-ssh-keys","quote":"RSA keys generated after that date must use a SHA-2 signature algorithm."},
+    {"id":"X3","question":"Must I expose my legal name when choosing the identity displayed on my Git commits?","doc_id":"zh-setting-your-username-in-git","quote":"如果您想要将真实姓名保密，则可以使用任意文本作为您的 Git 用户名。"},
+    {"id":"X4","question":"On macOS, must I manually configure Git for GCM after installation?","doc_id":"zh-caching-your-github-credentials-in-git","quote":"对于 macOS，不需要运行 `git config`，因为 GCM 会自动为你配置 Git。"}
+  ],
+  "media": [
+    {"id":"P1","file":"github-git-cheat-sheet.pdf","question":"git clone url","page":1,"required":["git clone [url]"],"excludes":["Git for All Platforms"]},
+    {"id":"P2","file":"support-profiles.pdf","question":"Gateway retry delay cache limit","page":1,"required":["Gateway","35 seconds","192 MiB"],"excludes":["512 MiB"]},
+    {"id":"P3","file":"support-profiles.pdf","question":"Archive verification window hours","page":2,"required":["48 hours"],"excludes":[]}
+  ],
+  "screenshot":{"file":"remote-error.png","doc_id":"zh-managing-remote-repositories","quote":"此错误消息表示您尝试添加的远程与本地仓库中的远程名称相同。"},
+  "page_crops":[
+    {"id":"I1","file":"github-git-cheat-sheet.pdf","page":1,"box":[0.52,0.28,0.94,0.47],"question":"create repositories"},
+    {"id":"I2","file":"github-git-cheat-sheet.pdf","page":2,"box":[0.12,0.40,0.87,0.63],"question":"GitHub Flow"},
+    {"id":"I3","file":"support-profiles.pdf","page":1,"box":[0.08,0.31,0.88,0.73],"question":"support profiles"},
+    {"id":"I4","file":"support-profiles.pdf","page":2,"box":[0.04,0.37,0.90,0.72],"question":"maintenance handoff"}
+  ]
+}

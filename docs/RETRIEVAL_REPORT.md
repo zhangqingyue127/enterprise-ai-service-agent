@@ -1,5 +1,58 @@
 # Retrieval results
 
+## M14 cross-language development baselines
+
+All four runs searched the same 41 overlapping passages from six pinned
+articles. Windows are up to 600 Unicode characters, with 120 characters of
+overlap. Each search scores the title and passage and returns at most three
+original excerpts. A hit requires the entire registered quote in a returned
+passage from the correct document. Returning a different section of that
+article can still miss the evidence.
+
+| Strategy and query input | First passage | Top three | Chinese question → English evidence, top three | English question → Chinese evidence, top three |
+| --- | ---: | ---: | ---: | ---: |
+| Bilingual BM25, original | 0/6 | 0/6 | 0/3 | 0/3 |
+| Bilingual BM25, supplied translation | 4/6 | 5/6 | 3/3 | 2/3 |
+| Existing English BGE, original | 1/6 | 1/6 | 0/3 | 1/3 |
+| Existing English BGE, supplied translation | 2/6 | 4/6 | 2/3 | 2/3 |
+
+The manually authored translations express the query in the other language.
+They were prepared with the development questions available. No automatic
+translator ran. The lexical tokenizer keeps technical terms and adds Han
+character unigrams and bigrams. The dense baseline runs the pinned
+`Xenova/bge-small-en-v1.5` INT8 CPU model already used in the project.
+All methods searched both languages. Runtime loads the source manifest and
+documents only. Reference answers, queries and comparison translations live
+under `evaluation/` and are read by the evaluation script.
+
+**Failure to inspect.** For M13-05, translated BM25 retrieved the Chinese
+credentials article but its top three windows missed the macOS keychain
+sentence. The original English question retrieved that sentence at rank one
+with the English encoder. Translation also lost that dense hit. This matters
+for any later design that discards the original query.
+
+Both unanswerable cases produced three candidates in every run. These
+searches return excerpts and do not decide answerability. The two cases
+are recorded outside the six-question evidence denominator. Generation,
+automatic translation, abstention accuracy, latency and billing savings
+were not measured. These eight development cases are too few to select a
+general production policy. The experiments used zero paid provider requests.
+
+**Reproduce in the prepared Windows environment**
+
+```powershell
+.\.venv\Scripts\python.exe scripts/check_m13.py
+.\.venv\Scripts\python.exe scripts/evaluate_m14.py
+.\.venv\Scripts\python.exe scripts/evaluate_m14.py --strategy english-dense
+```
+
+The dense command requires the existing verified English model assets and
+the retrieval dependencies. Each saved run records input digests, the exact
+query sent to retrieval, scores, source offsets and first evidence rank.
+[BM25 ranked lists](../evaluation/m14_lexical_results.json) ·
+[English BGE ranked lists](../evaluation/m14_dense_results.json) ·
+[Comparison translations](../evaluation/m14_translations.json)
+
 ## M4 development comparison, 2026-12-01
 
 With five passages per question, hybrid RRF put all 14 reviewed evidence spans

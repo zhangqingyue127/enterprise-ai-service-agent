@@ -3,6 +3,7 @@
 import json
 import math
 import re
+from collections.abc import Callable
 from collections import Counter, defaultdict
 from dataclasses import asdict
 from hashlib import sha256
@@ -30,14 +31,15 @@ def tokenize(text: str) -> list[str]:
 
 
 class BM25Index:
-    def __init__(self, chunks: list[dict]):
+    def __init__(self, chunks: list[dict], *, tokenizer: Callable[[str], list[str]] = tokenize):
         if not chunks:
             raise ValueError("The BM25 index contains no passages.")
         self.chunks = chunks
+        self.tokenizer = tokenizer
         self.postings: dict[str, list[tuple[int, int]]] = defaultdict(list)
         lengths = []
         for pos, chunk in enumerate(chunks):
-            words = tokenize(chunk["section"] + "\n" + chunk["text"])
+            words = self.tokenizer(chunk["section"] + "\n" + chunk["text"])
             lengths.append(len(words))
             for word, freq in Counter(words).items():
                 self.postings[word].append((pos, freq))
@@ -49,7 +51,7 @@ class BM25Index:
     def search(self, question: str, top_k: int, category: str | None = None) -> list[dict]:
         validate_query(question, top_k)
         scores: dict[int, float] = defaultdict(float)
-        for term in sorted(set(tokenize(question))):
+        for term in sorted(set(self.tokenizer(question))):
             postings = self.postings.get(term, ())
             if not postings:
                 continue

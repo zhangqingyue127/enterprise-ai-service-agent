@@ -1,0 +1,80 @@
+[
+  {
+    "doc_id": "en-testing-your-ssh-connection",
+    "title": "Testing your SSH connection",
+    "language": "en",
+    "source_url": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection",
+    "retrieved_at": "2026-11-28T04:16:28+00:00",
+    "raw_path": "data/raw/github-docs/testing-your-ssh-connection.md",
+    "raw_sha256": "24bda890c1cf32252a44d3338e0f15d05ae41adfd193521b0f5485ee4025977a",
+    "revision": "sha256:24bda890c1cf32252a44d3338e0f15d05ae41adfd193521b0f5485ee4025977a",
+    "path": "data/m13/en-testing-your-ssh-connection.md",
+    "content_sha256": "ecc2b38b16585a00cab608de28a43e42e24c5fef837fa780c0d1b7bc6b4274b8",
+    "license": "CC-BY-4.0"
+  },
+  {
+    "doc_id": "en-checking-for-existing-ssh-keys",
+    "title": "Checking for existing SSH keys",
+    "language": "en",
+    "source_url": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/checking-for-existing-ssh-keys",
+    "retrieved_at": "2026-11-28T04:16:27+00:00",
+    "raw_path": "data/raw/github-docs/checking-for-existing-ssh-keys.md",
+    "raw_sha256": "e525dbfa6f75316b159e7eca266ae61cf6358ee3b48286a3fe30a38989c06a92",
+    "revision": "sha256:e525dbfa6f75316b159e7eca266ae61cf6358ee3b48286a3fe30a38989c06a92",
+    "path": "data/m13/en-checking-for-existing-ssh-keys.md",
+    "content_sha256": "444d7113c517ec309a05bc8a92957c80cce7268c95acb678f06515ca29ac62f8",
+    "license": "CC-BY-4.0"
+  },
+  {
+    "doc_id": "en-about-merge-conflicts",
+    "title": "Merge conflicts",
+    "language": "en",
+    "source_url": "https://docs.github.com/en/pull-requests/reference/merge-conflicts",
+    "retrieved_at": "2026-11-28T04:16:32+00:00",
+    "raw_path": "data/raw/github-docs/about-merge-conflicts.md",
+    "raw_sha256": "a200934945ebd6e2136efaed5113f5d8d9321bb166388212b5124c4f601fcadc",
+    "revision": "sha256:a200934945ebd6e2136efaed5113f5d8d9321bb166388212b5124c4f601fcadc",
+    "path": "data/m13/en-about-merge-conflicts.md",
+    "content_sha256": "c785da1b29f036f75d56956204c341e2621eb99b7203e45f0db0a80ff534c01d",
+    "license": "CC-BY-4.0"
+  },
+  {
+    "doc_id": "zh-caching-your-github-credentials-in-git",
+    "title": "在 Git 中缓存GitHub凭据",
+    "language": "zh",
+    "source_url": "https://docs.github.com/zh/get-started/git-basics/caching-your-github-credentials-in-git",
+    "retrieved_at": "2026-12-03T00:17:29.0940208Z",
+    "raw_path": "data/raw/m13-github-zh/caching-your-github-credentials-in-git.md",
+    "raw_sha256": "35d6965d0cd707da7cfcbedb16eff348241d392a755e4e0dcaea867efe9be74d",
+    "revision": "sha256:35d6965d0cd707da7cfcbedb16eff348241d392a755e4e0dcaea867efe9be74d",
+    "path": "data/m13/zh-caching-your-github-credentials-in-git.md",
+    "content_sha256": "9dd4766f415effc03900c10393efc356bf3ae4b57429a44939084487e38c8292",
+    "license": "CC-BY-4.0"
+  },
+  {
+    "doc_id": "zh-managing-remote-repositories",
+    "title": "管理远程仓库",
+    "language": "zh",
+    "source_url": "https://docs.github.com/zh/get-started/git-basics/managing-remote-repositories",
+    "retrieved_at": "2026-12-03T00:17:28.0574273Z",
+    "raw_path": "data/raw/m13-github-zh/managing-remote-repositories.md",
+    "raw_sha256": "c4fe7c7045c1d74ef84e5ad920e312907d9fed6539536a4cd0b1a21cf4d56e1a",
+    "revision": "sha256:c4fe7c7045c1d74ef84e5ad920e312907d9fed6539536a4cd0b1a21cf4d56e1a",
+    "path": "data/m13/zh-managing-remote-repositories.md",
+    "content_sha256": "f7da463aed79ea5b6d9282d2b207bd8c655a4f351592c063c729960aecdce766",
+    "license": "CC-BY-4.0"
+  },
+  {
+    "doc_id": "zh-setting-your-username-in-git",
+    "title": "在 Git 中设置用户名",
+    "language": "zh",
+    "source_url": "https://docs.github.com/zh/get-started/git-basics/setting-your-username-in-git",
+    "retrieved_at": "2026-12-03T00:17:30.0721962Z",
+    "raw_path": "data/raw/m13-github-zh/setting-your-username-in-git.md",
+    "raw_sha256": "fcff29092df7b1c86e60c86d134f8a56568d3dc3b98d95c5a380f2ac380d6874",
+    "revision": "sha256:fcff29092df7b1c86e60c86d134f8a56568d3dc3b98d95c5a380f2ac380d6874",
+    "path": "data/m13/zh-setting-your-username-in-git.md",
+    "content_sha256": "3f48729e4ddae0219ebf7c622836b6873ee17a24650ab87ece46d14ab07c3eb9",
+    "license": "CC-BY-4.0"
+  }
+]

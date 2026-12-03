@@ -1,0 +1,340 @@
+{
+  "model": "local Gemma 3 4B",
+  "revision": "8224c196167f3b69d2471aa8eb61beffd0a7fba49491cd236a6e278a7bfdc614-rms-v2",
+  "setup_ms": 30501.46,
+  "complete": true,
+  "provider_requests": 0,
+  "billed_cost": null,
+  "label_sha256": "dc1ce696985e5618b1cbd0c0867f56b2617fb1f2862f7d526db5981f786d054e",
+  "runs": [
+    {
+      "id": "I1",
+      "method": "native_image",
+      "hit_rank": 1,
+      "shared_scoring_ms": 412255.31,
+      "hits": [
+        {
+          "file": "github-git-cheat-sheet.pdf",
+          "page": 1,
+          "sha256": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+          "score": 0.01639344262295082,
+          "page_image_rank": 1,
+          "relevance_logit": 16.5
+        },
+        {
+          "file": "github-git-cheat-sheet.pdf",
+          "page": 2,
+          "sha256": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+          "score": 0.03252247488101534,
+          "text_rank": 1,
+          "page_image_rank": 2,
+          "relevance_logit": -2.75
+        },
+        {
+          "file": "support-profiles.pdf",
+          "page": 1,
+          "sha256": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91",
+          "score": 0.015873015873015872,
+          "page_image_rank": 3,
+          "relevance_logit": -6.25
+        },
+        {
+          "file": "support-profiles.pdf",
+          "page": 2,
+          "sha256": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91",
+          "score": 0.015625,
+          "page_image_rank": 4,
+          "relevance_logit": -9.625
+        }
+      ]
+    },
+    {
+      "id": "I1",
+      "method": "text_image_fusion",
+      "hit_rank": 2,
+      "shared_scoring_ms": 412255.31,
+      "hits": [
+        {
+          "file": "github-git-cheat-sheet.pdf",
+          "page": 2,
+          "sha256": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+          "score": 0.03252247488101534,
+          "text_rank": 1,
+          "page_image_rank": 2,
+          "relevance_logit": -2.75
+        },
+        {
+          "file": "github-git-cheat-sheet.pdf",
+          "page": 1,
+          "sha256": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+          "score": 0.01639344262295082,
+          "page_image_rank": 1,
+          "relevance_logit": 16.5
+        },
+        {
+          "file": "support-profiles.pdf",
+          "page": 1,
+          "sha256": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91",
+          "score": 0.015873015873015872,
+          "page_image_rank": 3,
+          "relevance_logit": -6.25
+        },
+        {
+          "file": "support-profiles.pdf",
+          "page": 2,
+          "sha256": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91",
+          "score": 0.015625,
+          "page_image_rank": 4,
+          "relevance_logit": -9.625
+        }
+      ]
+    },
+    {
+      "id": "I2",
+      "method": "native_image",
+      "hit_rank": 2,
+      "shared_scoring_ms": 407882.67,
+      "hits": [
+        {
+          "file": "github-git-cheat-sheet.pdf",
+          "page": 1,
+          "sha256": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+          "score": 0.03252247488101534,
+          "text_rank": 2,
+          "page_image_rank": 1,
+          "relevance_logit": 16.25
+        },
+        {
+          "file": "github-git-cheat-sheet.pdf",
+          "page": 2,
+          "sha256": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+          "score": 0.03252247488101534,
+          "text_rank": 1,
+          "page_image_rank": 2,
+          "relevance_logit": 15.5
+        },
+        {
+          "file": "support-profiles.pdf",
+          "page": 1,
+          "sha256": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91",
+          "score": 0.015873015873015872,
+          "page_image_rank": 3,
+          "relevance_logit": -10.0
+        },
+        {
+          "file": "support-profiles.pdf",
+          "page": 2,
+          "sha256": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91",
+          "score": 0.015625,
+          "page_image_rank": 4,
+          "relevance_logit": -12.125
+        }
+      ]
+    },
+    {
+      "id": "I2",
+      "method": "text_image_fusion",
+      "hit_rank": 2,
+      "shared_scoring_ms": 407882.67,
+      "hits": [
+        {
+          "file": "github-git-cheat-sheet.pdf",
+          "page": 1,
+          "sha256": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+          "score": 0.03252247488101534,
+          "text_rank": 2,
+          "page_image_rank": 1,
+          "relevance_logit": 16.25
+        },
+        {
+          "file": "github-git-cheat-sheet.pdf",
+          "page": 2,
+          "sha256": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+          "score": 0.03252247488101534,
+          "text_rank": 1,
+          "page_image_rank": 2,
+          "relevance_logit": 15.5
+        },
+        {
+          "file": "support-profiles.pdf",
+          "page": 1,
+          "sha256": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91",
+          "score": 0.015873015873015872,
+          "page_image_rank": 3,
+          "relevance_logit": -10.0
+        },
+        {
+          "file": "support-profiles.pdf",
+          "page": 2,
+          "sha256": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91",
+          "score": 0.015625,
+          "page_image_rank": 4,
+          "relevance_logit": -12.125
+        }
+      ]
+    },
+    {
+      "id": "I3",
+      "method": "native_image",
+      "hit_rank": 1,
+      "shared_scoring_ms": 411693.01,
+      "hits": [
+        {
+          "file": "support-profiles.pdf",
+          "page": 1,
+          "sha256": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91",
+          "score": 0.03278688524590164,
+          "text_rank": 1,
+          "page_image_rank": 1,
+          "relevance_logit": 13.5
+        },
+        {
+          "file": "github-git-cheat-sheet.pdf",
+          "page": 1,
+          "sha256": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+          "score": 0.016129032258064516,
+          "page_image_rank": 2,
+          "relevance_logit": -6.75
+        },
+        {
+          "file": "github-git-cheat-sheet.pdf",
+          "page": 2,
+          "sha256": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+          "score": 0.015873015873015872,
+          "page_image_rank": 3,
+          "relevance_logit": -9.75
+        },
+        {
+          "file": "support-profiles.pdf",
+          "page": 2,
+          "sha256": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91",
+          "score": 0.015625,
+          "page_image_rank": 4,
+          "relevance_logit": -12.0
+        }
+      ]
+    },
+    {
+      "id": "I3",
+      "method": "text_image_fusion",
+      "hit_rank": 1,
+      "shared_scoring_ms": 411693.01,
+      "hits": [
+        {
+          "file": "support-profiles.pdf",
+          "page": 1,
+          "sha256": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91",
+          "score": 0.03278688524590164,
+          "text_rank": 1,
+          "page_image_rank": 1,
+          "relevance_logit": 13.5
+        },
+        {
+          "file": "github-git-cheat-sheet.pdf",
+          "page": 1,
+          "sha256": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+          "score": 0.016129032258064516,
+          "page_image_rank": 2,
+          "relevance_logit": -6.75
+        },
+        {
+          "file": "github-git-cheat-sheet.pdf",
+          "page": 2,
+          "sha256": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+          "score": 0.015873015873015872,
+          "page_image_rank": 3,
+          "relevance_logit": -9.75
+        },
+        {
+          "file": "support-profiles.pdf",
+          "page": 2,
+          "sha256": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91",
+          "score": 0.015625,
+          "page_image_rank": 4,
+          "relevance_logit": -12.0
+        }
+      ]
+    },
+    {
+      "id": "I4",
+      "method": "native_image",
+      "hit_rank": 1,
+      "shared_scoring_ms": 416660.31,
+      "hits": [
+        {
+          "file": "support-profiles.pdf",
+          "page": 2,
+          "sha256": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91",
+          "score": 0.01639344262295082,
+          "page_image_rank": 1,
+          "relevance_logit": 14.5
+        },
+        {
+          "file": "support-profiles.pdf",
+          "page": 1,
+          "sha256": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91",
+          "score": 0.016129032258064516,
+          "page_image_rank": 2,
+          "relevance_logit": -8.25
+        },
+        {
+          "file": "github-git-cheat-sheet.pdf",
+          "page": 2,
+          "sha256": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+          "score": 0.015873015873015872,
+          "page_image_rank": 3,
+          "relevance_logit": -10.25
+        },
+        {
+          "file": "github-git-cheat-sheet.pdf",
+          "page": 1,
+          "sha256": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+          "score": 0.015625,
+          "page_image_rank": 4,
+          "relevance_logit": -12.25
+        }
+      ]
+    },
+    {
+      "id": "I4",
+      "method": "text_image_fusion",
+      "hit_rank": 1,
+      "shared_scoring_ms": 416660.31,
+      "hits": [
+        {
+          "file": "support-profiles.pdf",
+          "page": 2,
+          "sha256": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91",
+          "score": 0.01639344262295082,
+          "page_image_rank": 1,
+          "relevance_logit": 14.5
+        },
+        {
+          "file": "support-profiles.pdf",
+          "page": 1,
+          "sha256": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91",
+          "score": 0.016129032258064516,
+          "page_image_rank": 2,
+          "relevance_logit": -8.25
+        },
+        {
+          "file": "github-git-cheat-sheet.pdf",
+          "page": 2,
+          "sha256": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+          "score": 0.015873015873015872,
+          "page_image_rank": 3,
+          "relevance_logit": -10.25
+        },
+        {
+          "file": "github-git-cheat-sheet.pdf",
+          "page": 1,
+          "sha256": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+          "score": 0.015625,
+          "page_image_rank": 4,
+          "relevance_logit": -12.25
+        }
+      ]
+    }
+  ],
+  "index_setup_ms": 1090748.2
+}

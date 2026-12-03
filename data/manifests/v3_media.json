@@ -1,0 +1,25 @@
+[
+  {
+    "path": "data/media/github-git-cheat-sheet.pdf",
+    "sha256": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+    "creator": "GitHub Training Kit contributors",
+    "source": "https://training.github.com/downloads/github-git-cheat-sheet.pdf",
+    "license": "CC-BY-4.0 content; GitHub trademarks reserved",
+    "license_url": "https://github.com/github/training-kit#license",
+    "changes": "Unmodified PDF snapshot; local extraction and rendering only."
+  },
+  {
+    "path": "data/media/support-profiles.pdf",
+    "sha256": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91",
+    "creator": "Project-authored synthetic fixture",
+    "source": "scripts/prepare_media_demo.py",
+    "changes": "Vector table and raster-only handoff page with invented settings."
+  },
+  {
+    "path": "data/media/remote-error.png",
+    "sha256": "87a517bc3386ed894f80f895948d071ec2f2647679b5acbac14f8f02cbbe2fcc",
+    "creator": "Project-authored synthetic screenshot fixture",
+    "source": "scripts/prepare_media_demo.py",
+    "changes": "Terminal-style rendering of a real duplicate-remote diagnostic in a disposable Git repository."
+  }
+]

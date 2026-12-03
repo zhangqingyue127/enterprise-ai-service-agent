@@ -1,0 +1,235 @@
+{
+  "group": "retrieval",
+  "strategy": "m3-rerank",
+  "label_sha256": "dc1ce696985e5618b1cbd0c0867f56b2617fb1f2862f7d526db5981f786d054e",
+  "provider_requests": 0,
+  "billed_cost": null,
+  "runs": [
+    {
+      "id": "X1",
+      "ms": 14994.95,
+      "hit_rank": 1,
+      "hits": [
+        {
+          "chunk_id": "en-about-merge-conflicts:480",
+          "doc_id": "en-about-merge-conflicts",
+          "section": "Merge conflicts",
+          "language": "en",
+          "source_url": "https://docs.github.com/en/pull-requests/reference/merge-conflicts",
+          "revision": "sha256:a200934945ebd6e2136efaed5113f5d8d9321bb166388212b5124c4f601fcadc",
+          "content_sha256": "c785da1b29f036f75d56956204c341e2621eb99b7203e45f0db0a80ff534c01d",
+          "start": 480,
+          "end": 1080,
+          "text": "dits a file and another person deletes the same file.\n\nMerge conflicts block merging because Git cannot safely choose which version of the conflicting content to keep. You must resolve all merge conflicts before you can merge a pull request on GitHub. If your pull request has a merge conflict between the compare branch and base branch, the **Merge pull request** button is deactivated until the conflicts are resolved.\n\n## Resolving merge conflicts\n\nResolving a merge conflict means choosing the final content that should appear after the branches are merged. The right tool depends on the type of ",
+          "score": 1.9866867065429688,
+          "rank": 1,
+          "strategy": "m3-rerank",
+          "score_type": "cross_encoder_logit"
+        },
+        {
+          "chunk_id": "en-about-merge-conflicts:1920",
+          "doc_id": "en-about-merge-conflicts",
+          "section": "Merge conflicts",
+          "language": "en",
+          "source_url": "https://docs.github.com/en/pull-requests/reference/merge-conflicts",
+          "revision": "sha256:a200934945ebd6e2136efaed5113f5d8d9321bb166388212b5124c4f601fcadc",
+          "content_sha256": "c785da1b29f036f75d56956204c341e2621eb99b7203e45f0db0a80ff534c01d",
+          "start": 1920,
+          "end": 2520,
+          "text": "cannot push the merged result until you resolve the conflict and commit the resolution.\n\n```shell\n$ git merge BRANCH-NAME\n> Auto-merging styleguide.md\n> CONFLICT (content): Merge conflict in styleguide.md\n> Automatic merge failed; fix conflicts and then commit the result\n```\n\n## Further reading\n\n* [Pull request merges](/en/pull-requests/reference/pull-request-merges)\n* [Pull requests](/en/pull-requests/reference/pull-requests)\n* [Resolving a merge conflict using the command line](/en/pull-requests/how-tos/merge-and-close-pull-requests/resolving-a-merge-conflict-using-the-command-line)\n* [Resol",
+          "score": -0.956623375415802,
+          "rank": 2,
+          "strategy": "m3-rerank",
+          "score_type": "cross_encoder_logit"
+        },
+        {
+          "chunk_id": "en-about-merge-conflicts:960",
+          "doc_id": "en-about-merge-conflicts",
+          "section": "Merge conflicts",
+          "language": "en",
+          "source_url": "https://docs.github.com/en/pull-requests/reference/merge-conflicts",
+          "revision": "sha256:a200934945ebd6e2136efaed5113f5d8d9321bb166388212b5124c4f601fcadc",
+          "content_sha256": "c785da1b29f036f75d56956204c341e2621eb99b7203e45f0db0a80ff534c01d",
+          "start": 960,
+          "end": 1560,
+          "text": "eans choosing the final content that should appear after the branches are merged. The right tool depends on the type of conflict.\n\n* Simple line conflicts can often be resolved on GitHub. See [Resolving a merge conflict on GitHub](/en/pull-requests/how-tos/merge-and-close-pull-requests/resolving-a-merge-conflict-on-github).\n* More complex conflicts must be resolved in a local clone and pushed back to the pull request branch. See [Resolving a merge conflict using the command line](/en/pull-requests/how-tos/merge-and-close-pull-requests/resolving-a-merge-conflict-using-the-command-line).\n* If yo",
+          "score": -1.3908759355545044,
+          "rank": 3,
+          "strategy": "m3-rerank",
+          "score_type": "cross_encoder_logit"
+        }
+      ]
+    },
+    {
+      "id": "X2",
+      "ms": 15497.01,
+      "hit_rank": 1,
+      "hits": [
+        {
+          "chunk_id": "en-checking-for-existing-ssh-keys:480",
+          "doc_id": "en-checking-for-existing-ssh-keys",
+          "section": "Checking for existing SSH keys",
+          "language": "en",
+          "source_url": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/checking-for-existing-ssh-keys",
+          "revision": "sha256:e525dbfa6f75316b159e7eca266ae61cf6358ee3b48286a3fe30a38989c06a92",
+          "content_sha256": "444d7113c517ec309a05bc8a92957c80cce7268c95acb678f06515ca29ac62f8",
+          "start": 480,
+          "end": 1080,
+          "text": "ck your local machine for existing keys.\n\n> [!NOTE]\n> GitHub improved security by dropping older, insecure key types on March 15, 2022.\n>\n> As of that date, DSA keys (`ssh-dss`) are no longer supported. You cannot add new DSA keys to your personal account on GitHub.\n>\n> RSA keys (`ssh-rsa`) with a `valid_after` before November 2, 2021 may continue to use any signature algorithm. RSA keys generated after that date must use a SHA-2 signature algorithm. Some older clients may need to be upgraded in order to use SHA-2 signatures.\n\n1. Open Terminal (macOS) / Terminal (Linux) / Git Bash (Windows).\n\n",
+          "score": 4.9145307540893555,
+          "rank": 1,
+          "strategy": "m3-rerank",
+          "score_type": "cross_encoder_logit"
+        },
+        {
+          "chunk_id": "en-checking-for-existing-ssh-keys:960",
+          "doc_id": "en-checking-for-existing-ssh-keys",
+          "section": "Checking for existing SSH keys",
+          "language": "en",
+          "source_url": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/checking-for-existing-ssh-keys",
+          "revision": "sha256:e525dbfa6f75316b159e7eca266ae61cf6358ee3b48286a3fe30a38989c06a92",
+          "content_sha256": "444d7113c517ec309a05bc8a92957c80cce7268c95acb678f06515ca29ac62f8",
+          "start": 960,
+          "end": 1560,
+          "text": "ed to be upgraded in order to use SHA-2 signatures.\n\n1. Open Terminal (macOS) / Terminal (Linux) / Git Bash (Windows).\n\n2. Enter `ls -al ~/.ssh` to see if existing SSH keys are present.\n\n   ```shell\n   $ ls -al ~/.ssh\n   # Lists the files in your .ssh directory, if they exist\n   ```\n\n3. Check the directory listing to see if you already have a public SSH key. By default, the filenames of supported public keys for GitHub are one of the following.\n   * *id\\_rsa.pub*\n\n   * *id\\_ecdsa.pub*\n\n   * *id\\_ed25519.pub*\n   > [!TIP]\n   > If you receive an error that *\\~/.ssh* doesn't exist, you do not have",
+          "score": -3.336127996444702,
+          "rank": 2,
+          "strategy": "m3-rerank",
+          "score_type": "cross_encoder_logit"
+        },
+        {
+          "chunk_id": "en-testing-your-ssh-connection:960",
+          "doc_id": "en-testing-your-ssh-connection",
+          "section": "Testing your SSH connection",
+          "language": "en",
+          "source_url": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection",
+          "revision": "sha256:24bda890c1cf32252a44d3338e0f15d05ae41adfd193521b0f5485ee4025977a",
+          "content_sha256": "ecc2b38b16585a00cab608de28a43e42e24c5fef837fa780c0d1b7bc6b4274b8",
+          "start": 960,
+          "end": 1560,
+          "text": " ssh to GitHub\n   ```\n\n   You may see a warning like this:\n\n   ```shell\n   > The authenticity of host 'github.com (IP ADDRESS)' can't be established.\n   > ED25519 key fingerprint is SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU.\n   > Are you sure you want to continue connecting (yes/no)?\n   ```\n\n3. Verify that the fingerprint in the message you see matches [GitHub's public key fingerprint](/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints). If it does, then type `yes`:\n\n   ```shell\n   > Hi USERNAME! You've successfully authenticated, but GitHub does not\n",
+          "score": -6.063273906707764,
+          "rank": 3,
+          "strategy": "m3-rerank",
+          "score_type": "cross_encoder_logit"
+        }
+      ]
+    },
+    {
+      "id": "X3",
+      "ms": 17620.53,
+      "hit_rank": 1,
+      "hits": [
+        {
+          "chunk_id": "zh-setting-your-username-in-git:0",
+          "doc_id": "zh-setting-your-username-in-git",
+          "section": "在 Git 中设置用户名",
+          "language": "zh",
+          "source_url": "https://docs.github.com/zh/get-started/git-basics/setting-your-username-in-git",
+          "revision": "sha256:fcff29092df7b1c86e60c86d134f8a56568d3dc3b98d95c5a380f2ac380d6874",
+          "content_sha256": "3f48729e4ddae0219ebf7c622836b6873ee17a24650ab87ece46d14ab07c3eb9",
+          "start": 0,
+          "end": 600,
+          "text": "# 在 Git 中设置用户名\n\nGit 使用用户名将提交与身份关联。 Git 用户名与你的 GitHub 用户名不同。\n\n## 关于 Git 用户名\n\n可使用 `git config` 命令更改与 Git 提交关联的名称。 你设置的新名称将在你今后从命令行向 GitHub 推送的任何提交中可见。 如果您想要将真实姓名保密，则可以使用任意文本作为您的 Git 用户名。\n\n使用 `git config` 更改与 Git 提交关联的名称仅影响未来的提交，而不会更改用于过去提交的名称。\n\n## 为计算机上的每个存储库设置 Git 用户名\n\n1. 打开终端 (macOS) / 终端 (Linux) / Git Bash (Windows)。\n\n2. 设置 Git 用户名：\n\n   ```shell\n   git config --global user.name \"Mona Lisa\"\n   ```\n\n3. 确认您正确设置了 Git 用户名：\n\n   ```shell\n   $ git config --global user.name\n   > Mona Lisa\n   ```\n\n## 为一个仓库设置 Git 用户名\n\n1. 打开终端 (macOS) / 终端 (Linux) / Git Bash (Windows)。\n\n2. 将当前工作目录更改为您想要在其中配置与 Git 提交关联的名称",
+          "score": -2.665039539337158,
+          "rank": 1,
+          "strategy": "m3-rerank",
+          "score_type": "cross_encoder_logit"
+        },
+        {
+          "chunk_id": "zh-caching-your-github-credentials-in-git:3840",
+          "doc_id": "zh-caching-your-github-credentials-in-git",
+          "section": "在 Git 中缓存GitHub凭据",
+          "language": "zh",
+          "source_url": "https://docs.github.com/zh/get-started/git-basics/caching-your-github-credentials-in-git",
+          "revision": "sha256:35d6965d0cd707da7cfcbedb16eff348241d392a755e4e0dcaea867efe9be74d",
+          "content_sha256": "9dd4766f415effc03900c10393efc356bf3ae4b57429a44939084487e38c8292",
+          "start": 3840,
+          "end": 4440,
+          "text": "视图在屏幕顶部有“帐户名称管理的用户”标头栏。 在这种情况下，需要在 GCM 中本地禁用帐户筛选，以避免每次执行远程 Git 操作时都收到身份验证提示。 有关更多详细信息，请参阅 [`git-credential-manager` 存储库](https://github.com/git-ecosystem/git-credential-manager/blob/main/docs/configuration.md#credentialgithubaccountfiltering)。\n>\n> 要配置 Git 凭据管理器，请运行以下命令：\n>\n> ```bash\n> git config --global credential.gitHubAccountFiltering \"false\"\n> ```\n\n验证成功后，您的凭据存储在系统中，每次克隆 HTTPS URL 时都会使用。 Git 不会要求您在命令行中再次键入凭据，除非您更改凭据。\n\n有关在 Linux 上存储凭据的更多选项，请参阅 Pro Git 中的[凭据存储](https://git-scm.com/book/en/v2/Git-Tools-Credential-Storage)。\n\n**End of Linux instructions**\n\n\n\n如需详细信息或报告 GCM 议题，请参阅官方 GCM 文档：[Git 凭据管",
+          "score": -4.135969161987305,
+          "rank": 2,
+          "strategy": "m3-rerank",
+          "score_type": "cross_encoder_logit"
+        },
+        {
+          "chunk_id": "zh-caching-your-github-credentials-in-git:1440",
+          "doc_id": "zh-caching-your-github-credentials-in-git",
+          "section": "在 Git 中缓存GitHub凭据",
+          "language": "zh",
+          "source_url": "https://docs.github.com/zh/get-started/git-basics/caching-your-github-credentials-in-git",
+          "revision": "sha256:35d6965d0cd707da7cfcbedb16eff348241d392a755e4e0dcaea867efe9be74d",
+          "content_sha256": "9dd4766f415effc03900c10393efc356bf3ae4b57429a44939084487e38c8292",
+          "start": 1440,
+          "end": 2040,
+          "text": "员，你的企业视图在屏幕顶部有“帐户名称管理的用户”标头栏。 在这种情况下，需要在 GCM 中本地禁用帐户筛选，以避免每次执行远程 Git 操作时都收到身份验证提示。 有关更多详细信息，请参阅 [`git-credential-manager` 存储库](https://github.com/git-ecosystem/git-credential-manager/blob/main/docs/configuration.md#credentialgithubaccountfiltering)。\n>\n> 要配置 Git 凭据管理器，请运行以下命令：\n>\n> ```bash\n> git config --global credential.gitHubAccountFiltering \"false\"\n> ```\n\n验证成功后，您的凭据存储在 macOS 密钥链中，每次克隆 HTTPS URL 时都会使用。 Git 不会要求您在命令行中再次键入凭据，除非您更改凭据。\n\n**End of macOS instructions**\n\n**Windows instructions**\n\n1. 安装 Git for Windows，其中包括 Git Credential Manager (GCM)。 有关详细信息，请参阅其 [发布页面](https://github.com/git-for-wi",
+          "score": -4.601932525634766,
+          "rank": 3,
+          "strategy": "m3-rerank",
+          "score_type": "cross_encoder_logit"
+        }
+      ]
+    },
+    {
+      "id": "X4",
+      "ms": 17368.34,
+      "hit_rank": 1,
+      "hits": [
+        {
+          "chunk_id": "zh-caching-your-github-credentials-in-git:960",
+          "doc_id": "zh-caching-your-github-credentials-in-git",
+          "section": "在 Git 中缓存GitHub凭据",
+          "language": "zh",
+          "source_url": "https://docs.github.com/zh/get-started/git-basics/caching-your-github-credentials-in-git",
+          "revision": "sha256:35d6965d0cd707da7cfcbedb16eff348241d392a755e4e0dcaea867efe9be74d",
+          "content_sha256": "9dd4766f415effc03900c10393efc356bf3ae4b57429a44939084487e38c8292",
+          "start": 960,
+          "end": 1560,
+          "text": "）。\n\n**macOS instructions**\n\n1. 使用 [Homebrew](https://brew.sh/) 安装 Git：\n\n   ```shell\n   brew install git\n   ```\n\n2. 使用 Homebrew 安装 GCM：\n\n   ```shell\n   brew install --cask git-credential-manager\n   ```\n\n对于 macOS，不需要运行 `git config`，因为 GCM 会自动为你配置 Git。\n\n下次克隆需要身份验证的 HTTPS URL 时，Git 会提示你使用浏览器窗口登录。 你可能首先被要求授权一个 OAuth app。 如果您的帐户或组织要求[双重身份验证](/zh/authentication/securing-your-account-with-two-factor-authentication-2fa)，您还需要完成 2FA 验证。\n\n> [!TIP]\n>\n> 如果你是使用 Enterprise Managed Users的企业的成员，你的企业视图在屏幕顶部有“帐户名称管理的用户”标头栏。 在这种情况下，需要在 GCM 中本地禁用帐户筛选，以避免每次执行远程 Git 操作时都收到身份验证提示。 有关更多详细信息，请参阅 [`git-credential-manager",
+          "score": 4.892390251159668,
+          "rank": 1,
+          "strategy": "m3-rerank",
+          "score_type": "cross_encoder_logit"
+        },
+        {
+          "chunk_id": "zh-caching-your-github-credentials-in-git:480",
+          "doc_id": "zh-caching-your-github-credentials-in-git",
+          "section": "在 Git 中缓存GitHub凭据",
+          "language": "zh",
+          "source_url": "https://docs.github.com/zh/get-started/git-basics/caching-your-github-credentials-in-git",
+          "revision": "sha256:35d6965d0cd707da7cfcbedb16eff348241d392a755e4e0dcaea867efe9be74d",
+          "content_sha256": "9dd4766f415effc03900c10393efc356bf3ae4b57429a44939084487e38c8292",
+          "start": 480,
+          "end": 1080,
+          "text": "* 当系统提示输入 Git 操作的首选协议时，请选择 `HTTPS`。\n   * 当系统询问是否想要使用 GitHub 凭据向 Git 进行身份验证时，请输入 `Y`。\n\n有关使用 GitHub CLI身份验证的详细信息，请参阅 [`gh auth login`](https://cli.github.com/manual/gh_auth_login)。\n\n## Git 凭据管理器\n\n[Git 凭据管理器](https://github.com/GitCredentialManager/git-credential-manager)（GCM）是安全地存储凭据并通过 HTTPS 连接到GitHub的另一种方法。 使用 GCM 时，无需手动 [创建和存储一个 personal access token](/zh/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)，因为 GCM 代表你管理身份验证，包括 2FA（双因素身份验证）。\n\n**macOS instructions**\n\n1. 使用 [Homebrew](https://brew.sh/) 安装 Git：\n\n   ```shell\n   brew install git\n   ```\n\n2. 使用 Ho",
+          "score": 2.1955037117004395,
+          "rank": 2,
+          "strategy": "m3-rerank",
+          "score_type": "cross_encoder_logit"
+        },
+        {
+          "chunk_id": "zh-caching-your-github-credentials-in-git:1440",
+          "doc_id": "zh-caching-your-github-credentials-in-git",
+          "section": "在 Git 中缓存GitHub凭据",
+          "language": "zh",
+          "source_url": "https://docs.github.com/zh/get-started/git-basics/caching-your-github-credentials-in-git",
+          "revision": "sha256:35d6965d0cd707da7cfcbedb16eff348241d392a755e4e0dcaea867efe9be74d",
+          "content_sha256": "9dd4766f415effc03900c10393efc356bf3ae4b57429a44939084487e38c8292",
+          "start": 1440,
+          "end": 2040,
+          "text": "员，你的企业视图在屏幕顶部有“帐户名称管理的用户”标头栏。 在这种情况下，需要在 GCM 中本地禁用帐户筛选，以避免每次执行远程 Git 操作时都收到身份验证提示。 有关更多详细信息，请参阅 [`git-credential-manager` 存储库](https://github.com/git-ecosystem/git-credential-manager/blob/main/docs/configuration.md#credentialgithubaccountfiltering)。\n>\n> 要配置 Git 凭据管理器，请运行以下命令：\n>\n> ```bash\n> git config --global credential.gitHubAccountFiltering \"false\"\n> ```\n\n验证成功后，您的凭据存储在 macOS 密钥链中，每次克隆 HTTPS URL 时都会使用。 Git 不会要求您在命令行中再次键入凭据，除非您更改凭据。\n\n**End of macOS instructions**\n\n**Windows instructions**\n\n1. 安装 Git for Windows，其中包括 Git Credential Manager (GCM)。 有关详细信息，请参阅其 [发布页面](https://github.com/git-for-wi",
+          "score": 1.9659888744354248,
+          "rank": 3,
+          "strategy": "m3-rerank",
+          "score_type": "cross_encoder_logit"
+        }
+      ]
+    }
+  ],
+  "setup_ms": 72292.3,
+  "media_hashes": {
+    "github-git-cheat-sheet.pdf": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+    "remote-error.png": "87a517bc3386ed894f80f895948d071ec2f2647679b5acbac14f8f02cbbe2fcc",
+    "support-profiles.pdf": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91"
+  }
+}

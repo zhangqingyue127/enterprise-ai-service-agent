@@ -1,0 +1,351 @@
+{
+  "group": "pdf",
+  "strategy": "bm25",
+  "label_sha256": "dc1ce696985e5618b1cbd0c0867f56b2617fb1f2862f7d526db5981f786d054e",
+  "provider_requests": 0,
+  "billed_cost": null,
+  "runs": [
+    {
+      "id": "P1",
+      "method": "plain",
+      "file": "github-git-cheat-sheet.pdf",
+      "parse_ms": 861.03,
+      "search_ms": 1.61,
+      "hit_rank": null,
+      "hits": [
+        {
+          "kind": "plain",
+          "bbox": [
+            0.0,
+            0.0,
+            613.276,
+            859.89
+          ],
+          "text": "//mac.github.com\nTurn an existing directory into a git repository\nGit for All Platforms\n$ git clone [url]\nhttp://git-scm.com\nClone (download) a repository that already exists on\nGit distributions for Linux and POSIX systems are available on GitHub, including all of the files, branches, and commits\nthe official Git SCM web site.\nConfigure tooling The .gitignore file\nConfigure user information for all local repositories Sometimes it may be a good idea to exclude files from being\ntracked with Git. This is typically done in a special file named\n$ git config --global user.name \"[name]\" .gitignore .",
+          "start": 480,
+          "end": 1080,
+          "section": "",
+          "page": 1,
+          "sha256": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+          "chunk_id": "1:1",
+          "rank": 1,
+          "strategy": "bm25",
+          "score_type": "bm25",
+          "score": 2.9976837560771576,
+          "bm25_score": 2.9976837560771576
+        },
+        {
+          "kind": "plain",
+          "bbox": [
+            0.0,
+            0.0,
+            613.276,
+            859.89
+          ],
+          "text": "Git Cheat Sheet\nGit is the open source distributed version control system that facilitates GitHub activities on\nyour laptop or desktop. This cheat sheet summarizes commonly used Git command line\ninstructions for quick reference.\nInstall Create repositories\nGitHub for Windows When starting out with a new repository, you only need to do it\nhttps://windows.github.com once; either locally, then push to GitHub, or by cloning an\nexisting repository.\nGitHub for Mac\n$ git init\nhttps://mac.github.com\nTurn an existing directory into a git repository\nGit for All Platforms\n$ git clone [url]\nhttp://git-scm",
+          "start": 0,
+          "end": 600,
+          "section": "",
+          "page": 1,
+          "sha256": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+          "chunk_id": "1:0",
+          "rank": 2,
+          "strategy": "bm25",
+          "score_type": "bm25",
+          "score": 2.6091011878723496,
+          "bm25_score": 2.6091011878723496
+        },
+        {
+          "kind": "plain",
+          "bbox": [
+            0.0,
+            0.0,
+            613.276,
+            859.89
+          ],
+          "text": "ently in version history\nGitHub Flow\n‘master’ branch\nCreate ‘feature’ branch from ‘master’ Merge ‘feature’ branch into ‘master’\nCommit changes Submit Pull Request Discuss proposed changes\nand make more commits\nGlossary\ngit: an open source, distributed version-control system\nGitHub: a platform for hosting and collaborating on Git repositories\ncommit: a Git object, a snapshot of your entire repository compressed into a SHA\nbranch: a lightweight movable pointer to a commit\nclone: a local version of a repository, including all commits and branches\nremote: a common repository on GitHub that all tea",
+          "start": 960,
+          "end": 1560,
+          "section": "",
+          "page": 2,
+          "sha256": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+          "chunk_id": "2:2",
+          "rank": 3,
+          "strategy": "bm25",
+          "score_type": "bm25",
+          "score": 1.2060826255025776,
+          "bm25_score": 1.2060826255025776
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "method": "plain",
+      "file": "support-profiles.pdf",
+      "parse_ms": 13.32,
+      "search_ms": 0.11,
+      "hit_rank": null,
+      "hits": [
+        {
+          "kind": "plain",
+          "bbox": [
+            0,
+            0,
+            600,
+            420
+          ],
+          "text": "Support profiles\nSynthetic operating limits for this demonstration.\nProfile Retry delay Cache limit\nDesktop 8 seconds 64 MiB\nGateway 35 seconds 192 MiB\nArchive 90 seconds 512 MiB",
+          "start": 0,
+          "end": 178,
+          "section": "",
+          "page": 1,
+          "sha256": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91",
+          "chunk_id": "1:0",
+          "rank": 1,
+          "strategy": "bm25",
+          "score_type": "bm25",
+          "score": 1.4384103622589044,
+          "bm25_score": 1.4384103622589044
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "method": "plain",
+      "file": "support-profiles.pdf",
+      "parse_ms": 13.32,
+      "search_ms": 0.07,
+      "hit_rank": null,
+      "hits": [
+        {
+          "kind": "plain",
+          "bbox": [
+            0,
+            0,
+            600,
+            420
+          ],
+          "text": "Support profiles\nSynthetic operating limits for this demonstration.\nProfile Retry delay Cache limit\nDesktop 8 seconds 64 MiB\nGateway 35 seconds 192 MiB\nArchive 90 seconds 512 MiB",
+          "start": 0,
+          "end": 178,
+          "section": "",
+          "page": 1,
+          "sha256": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91",
+          "chunk_id": "1:0",
+          "rank": 1,
+          "strategy": "bm25",
+          "score_type": "bm25",
+          "score": 0.2876820724517809,
+          "bm25_score": 0.2876820724517809
+        }
+      ]
+    },
+    {
+      "id": "P1",
+      "method": "structure",
+      "file": "github-git-cheat-sheet.pdf",
+      "parse_ms": 757.83,
+      "search_ms": 1.31,
+      "hit_rank": 1,
+      "hits": [
+        {
+          "kind": "line",
+          "bbox": [
+            321.8091,
+            339.2412999999999,
+            404.8627000000001,
+            347.2412999999999
+          ],
+          "text": "$ git clone [url]",
+          "section": "",
+          "page": 1,
+          "sha256": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+          "chunk_id": "1:16",
+          "rank": 1,
+          "strategy": "bm25",
+          "score_type": "bm25",
+          "score": 10.199403500030488,
+          "bm25_score": 10.199403500030488
+        },
+        {
+          "kind": "line",
+          "bbox": [
+            331.7852,
+            351.9824,
+            538.5727549999999,
+            360.4324
+          ],
+          "text": "Clone(download)arepositorythatalreadyexistson",
+          "section": "",
+          "page": 1,
+          "sha256": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+          "chunk_id": "1:18",
+          "rank": 2,
+          "strategy": "bm25",
+          "score_type": "bm25",
+          "score": 3.7346073388762755,
+          "bm25_score": 3.7346073388762755
+        },
+        {
+          "kind": "line",
+          "bbox": [
+            35.258800000000015,
+            616.5061000000001,
+            332.6499999999995,
+            625.2441000000001
+          ],
+          "text": "clone:alocalversionofarepository,includingallcommitsandbranches",
+          "section": "",
+          "page": 2,
+          "sha256": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+          "chunk_id": "2:42",
+          "rank": 3,
+          "strategy": "bm25",
+          "score_type": "bm25",
+          "score": 3.370145658817266,
+          "bm25_score": 3.370145658817266
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "method": "structure",
+      "file": "support-profiles.pdf",
+      "parse_ms": 6321.86,
+      "search_ms": 0.37,
+      "hit_rank": 1,
+      "hits": [
+        {
+          "kind": "table_row",
+          "bbox": [
+            42.0,
+            216.0,
+            550.0,
+            260.0
+          ],
+          "text": "Profile: Gateway | Retry delay: 35 seconds | Cache limit: 192 MiB",
+          "section": "",
+          "page": 1,
+          "sha256": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91",
+          "chunk_id": "1:1",
+          "rank": 1,
+          "strategy": "bm25",
+          "score_type": "bm25",
+          "score": 4.992930962144015,
+          "bm25_score": 4.992930962144015
+        },
+        {
+          "kind": "table_row",
+          "bbox": [
+            42.0,
+            172.0,
+            550.0,
+            216.0
+          ],
+          "text": "Profile: Desktop | Retry delay: 8 seconds | Cache limit: 64 MiB",
+          "section": "",
+          "page": 1,
+          "sha256": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91",
+          "chunk_id": "1:0",
+          "rank": 2,
+          "strategy": "bm25",
+          "score_type": "bm25",
+          "score": 3.6821035294558495,
+          "bm25_score": 3.6821035294558495
+        },
+        {
+          "kind": "table_row",
+          "bbox": [
+            42.0,
+            260.0,
+            550.0,
+            304.0
+          ],
+          "text": "Profile: Archive | Retry delay: 90 seconds | Cache limit: 512 MiB",
+          "section": "",
+          "page": 1,
+          "sha256": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91",
+          "chunk_id": "1:2",
+          "rank": 3,
+          "strategy": "bm25",
+          "score_type": "bm25",
+          "score": 3.6821035294558495,
+          "bm25_score": 3.6821035294558495
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "method": "structure",
+      "file": "support-profiles.pdf",
+      "parse_ms": 6321.86,
+      "search_ms": 0.22,
+      "hit_rank": 1,
+      "hits": [
+        {
+          "kind": "ocr",
+          "text": "Archive verification window: 48 hours",
+          "confidence": 0.981747712637927,
+          "bbox": [
+            33.42857142857142,
+            197.37003058103974,
+            423.0,
+            214.9235474006116
+          ],
+          "section": "",
+          "page": 2,
+          "sha256": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91",
+          "chunk_id": "2:2",
+          "rank": 1,
+          "strategy": "bm25",
+          "score_type": "bm25",
+          "score": 8.672204022370076,
+          "bm25_score": 8.672204022370076
+        },
+        {
+          "kind": "line",
+          "bbox": [
+            55.0,
+            278.48400000000004,
+            286.368,
+            290.48400000000004
+          ],
+          "text": "Archive 90 seconds",
+          "section": "",
+          "page": 1,
+          "sha256": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91",
+          "chunk_id": "1:11",
+          "rank": 2,
+          "strategy": "bm25",
+          "score_type": "bm25",
+          "score": 1.8922473364741756,
+          "bm25_score": 1.8922473364741756
+        },
+        {
+          "kind": "table_row",
+          "bbox": [
+            42.0,
+            260.0,
+            550.0,
+            304.0
+          ],
+          "text": "Profile: Archive | Retry delay: 90 seconds | Cache limit: 512 MiB",
+          "section": "",
+          "page": 1,
+          "sha256": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91",
+          "chunk_id": "1:2",
+          "rank": 3,
+          "strategy": "bm25",
+          "score_type": "bm25",
+          "score": 1.0874034534861527,
+          "bm25_score": 1.0874034534861527
+        }
+      ]
+    }
+  ],
+  "media_hashes": {
+    "github-git-cheat-sheet.pdf": "e4fe1852add13b66da1b1d2b9b48cf0a510e9f1e2a6f47f301ee350a0e4b8faf",
+    "remote-error.png": "87a517bc3386ed894f80f895948d071ec2f2647679b5acbac14f8f02cbbe2fcc",
+    "support-profiles.pdf": "203add2c955f1e10fd3c5efd55cc5e817865e29b8716633563532232996a7a91"
+  }
+}
