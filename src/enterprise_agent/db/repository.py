@@ -11,6 +11,7 @@ from enterprise_agent.agent.contracts import (
     Aggregate, Analysis, AnalyzeTickets, CreateTicketDraft, DateWindow, Group, PendingDraft,
     QueryTickets, TicketMatches, TicketRecord, TicketSummary, ToolError,
 )
+from enterprise_agent.db.postgres import PostgresTickets
 from enterprise_agent.db.store import APPLICATION_ID, SCHEMA_VERSION, connection
 
 
@@ -18,7 +19,11 @@ GROUP_COLUMNS = {"category": "category", "status": "status", "priority": "priori
 
 
 @contextmanager
-def transaction(path: Path, *, write: bool = False):
+def transaction(path: Path | PostgresTickets, *, write: bool = False):
+    if isinstance(path, PostgresTickets):
+        with path.session(write=write) as db:
+            yield db
+        return
     if not path.is_file():
         raise ToolError("DB_MISSING", "Initialize the ticket database with seed-tickets.")
     with connection(path, readonly=not write, existing=True) as db, db:
@@ -56,15 +61,20 @@ def window(args: DateWindow, reference: date, default_days: int) -> tuple[str, s
     return lower.isoformat(), upper.isoformat()
 
 
-def query_tickets(path: Path, args: QueryTickets) -> TicketMatches:
+def query_tickets(path: Path | PostgresTickets, args: QueryTickets, *, include_recent: bool = False) -> TicketMatches:
     with transaction(path) as db:
         ref = reference_day(db)
         filters, values = [], []
         lower = upper = None
         if not args.ticket_id or args.date_from or args.date_to:
             lower, upper = window(args, ref, 366)
-            filters.extend(["created_at >= ?", "created_at < ?"])
-            values.extend([lower + "T00:00:00Z", upper + "T00:00:00Z"])
+            filters.append("created_at >= ?")
+            values.append(lower + "T00:00:00Z")
+            if include_recent and not args.date_from and not args.date_to:
+                upper = None
+            else:
+                filters.append("created_at < ?")
+                values.append(upper + "T00:00:00Z")
         for column, value in (("ticket_id", args.ticket_id), ("category", args.category), ("status", args.status)):
             if value is not None:
                 filters.append(column + " = ?")
@@ -112,8 +122,10 @@ def analyze_tickets(path: Path, args: AnalyzeTickets) -> Analysis:
         ref = reference_day(db)
         lower, upper = window(args, ref, 30)
         column = GROUP_COLUMNS[args.group_by]
+        duration = ("EXTRACT(EPOCH FROM (resolved_at::timestamptz - created_at::timestamptz))::bigint"
+                    if isinstance(path, PostgresTickets) else "strftime('%s',resolved_at) - strftime('%s',created_at)")
         records = db.execute(f"""SELECT {column},count(*),count(resolved_at),
-            coalesce(sum(strftime('%s',resolved_at) - strftime('%s',created_at)),0)
+            coalesce(sum({duration}),0)
             FROM tickets WHERE created_at >= ? AND created_at < ?
             GROUP BY {column} ORDER BY {column}""", (lower + "T00:00:00Z", upper + "T00:00:00Z"))
         groups = []

@@ -1,5 +1,36 @@
 # Milestone progress
 
+## M28 Linux HTTPS acceptance (2026-12-04)
+
+Deployed two Uvicorn workers and an Nginx TLS proxy as WSL systemd user
+services. A native Windows client verified the local certificate and received
+401 without credentials and 200 for its authorized ticket lookup. A real API
+restart preserved a synthetic knowledge answer and its citation hash. The
+local deployment stays on loopback with its own private persistent data.
+Internet-facing cloud deployment awaits a host and authorized access scope.
+See [startup, checks and shutdown](V4_SERVICE.md#m28-local-linux-deployment).
+
+## Local-first walkthrough
+
+The single-command Windows demo exercised the real loopback API and verified
+the answer text and source revision after document publication, replacement
+and restoration. The unattended run displayed the validated ticket draft and
+left it pending. The separate recovery check exercises ticket creation and
+idempotent replay in a disposable test store.
+
+## V4 service verification (2026-12-04)
+
+The versioned API, scoped identities, transactional approvals, document queue,
+hybrid updates and request metrics have local verification. The Compose CLI
+validated both service configurations. Windows offline pytest passed 230 tests.
+Four HTTP integration tests passed on private WSL PostgreSQL and Redis instances
+with checked-in fixtures. Backup and restore preserved the committed ticket ID.
+Two real Uvicorn processes served an approval across a restart on Windows and
+WSL Linux. The [service guide](V4_SERVICE.md) records commands and load measurements.
+
+Container startup, hosted CI execution, long-duration capacity and external
+TLS deployment remain open. These runs made zero authenticated provider calls.
+
 ## V3 local retrieval, document and media gates
 
 - **M14.** Both official multilingual snapshots are on D: and their ten

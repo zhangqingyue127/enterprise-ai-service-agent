@@ -1,0 +1,35 @@
+name: Service verification
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -c requirements.service.constraints.txt -e ".[api,dev,service]" httpx==0.29.0
+      - run: python -m pytest -q tests/test_service_api.py tests/test_service_auth.py tests/test_ticket_approval.py tests/test_evidence_fallback.py tests/test_agent_tools.py tests/test_ingestion.py tests/test_media.py tests/test_bilingual_search.py
+  persistence:
+    needs: offline
+    runs-on: ubuntu-latest
+    env:
+      SERVICE_FIXTURE_CORPUS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -c requirements.service.constraints.txt -e ".[api,dev,service]" httpx==0.29.0
+      - run: sudo apt-get update && sudo apt-get install -y postgresql redis-server
+      - run: echo "$(pg_config --bindir)" >> "$GITHUB_PATH"
+      - run: python scripts/check_service_backends.py
+  container:
+    needs: persistence
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --target runtime -t service-agent-check .
+      - run: docker run --rm service-agent-check python -c "from enterprise_agent.api import app; assert '/api/v1/chat' in app.openapi()['paths']"

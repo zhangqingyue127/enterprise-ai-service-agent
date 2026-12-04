@@ -1,5 +1,13 @@
 # Corpus review
 
+## V4 validation inputs
+
+The HTTP workload used four public Git manual queries and synthetic tickets.
+PDF verification used the existing support-profiles.pdf project fixture.
+Departmental test strings, identities, pending actions and database backups
+were generated in temporary directories. The [V4 results](V4_SERVICE.md#performance-report)
+measure HTTP performance and do not extend the retrieval quality evaluation.
+
 ## V3 document and screenshot inputs
 
 The [media manifest](../data/manifests/v3_media.json) pins the original public

@@ -7,6 +7,7 @@ from typing import Literal
 from uuid import uuid4
 
 from enterprise_agent.agent.contracts import CreateTicketDraft, ToolError
+from enterprise_agent.db.postgres import PostgresTickets
 from enterprise_agent.db.repository import encode_draft, transaction
 from enterprise_agent.llm import Contract
 
@@ -43,7 +44,7 @@ def _load(db: sqlite3.Connection, path: Path, thread_id: str, action_id: str) ->
             raise ValueError("Invalid expiry.")
         return TicketReview(action_id=action_id, thread_id=thread_id, draft_hash=digest, expires_at=row["expires_at"],
                             state=row["state"], ticket_id=row["ticket_id"], decided_at=row["decided_at"],
-                            draft=draft, destination=str(path.resolve()))
+                            draft=draft, destination=path.schema if isinstance(path, PostgresTickets) else str(path.resolve()))
     except (ValueError, TypeError) as exc:
         raise ToolError("INVALID_RECORD", "The stored approval record failed validation.") from exc
 

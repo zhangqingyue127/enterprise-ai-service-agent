@@ -1,0 +1,9 @@
+groups:
+  - name: service-health
+    rules:
+      - alert: AgentMetricsUnavailable
+        expr: up{job="agent"} == 0
+        for: 2m
+      - alert: AgentServerErrors
+        expr: sum(increase(service_requests_total{status=~"5.."}[5m])) >= 3
+        for: 1m

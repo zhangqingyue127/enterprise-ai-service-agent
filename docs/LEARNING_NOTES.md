@@ -1,5 +1,16 @@
 # Learning notes
 
+## V4 service exercise and interview
+
+**Exercise.** As support, submit a department document and poll its task. As an
+employee, retrieve it. Replace the text and restore the first revision. Record
+the revision hashes and one HTTP request ID.
+
+- **How do two workers avoid creating duplicate tickets?** They serialize decisions in a database transaction, compare the reviewed draft hash and return the existing ticket ID for a committed approval.
+- **How do you avoid stale citations after an update?** The worker computes the replacement chunks and vectors, then publishes both indexes atomically. Readers use a consistent snapshot.
+- **What did the capacity test establish?** The warmed extractive endpoint handled bursts of up to 100 client threads on loopback. Sustained capacity requires a workload duration and latency objective.
+- **How did you verify recovery?** I restored a PostgreSQL backup into a fresh database and compared the committed ticket ID. I also tested service restart, a missing database and restoration of a hybrid knowledge index.
+
 ## V3 multimodal interview
 
 **Why does cross-language reranking help?** Dense retrieval quickly narrows

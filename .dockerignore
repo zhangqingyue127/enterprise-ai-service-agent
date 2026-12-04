@@ -10,3 +10,8 @@
 !data/manifests/m7_git_manuals.json
 !data/processed/
 !data/processed/m7_git_manuals.jsonl
+!data/processed/documents.jsonl
+!data/fixtures/
+!data/fixtures/tickets/
+!data/fixtures/tickets/fault_templates.json
+!requirements.service.constraints.txt

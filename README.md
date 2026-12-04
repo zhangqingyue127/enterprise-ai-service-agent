@@ -1,5 +1,21 @@
 # Enterprise AI Service Agent
 
+The [M28 local Linux deployment](docs/V4_SERVICE.md#m28-local-linux-deployment)
+serves the API over HTTPS from WSL. An authenticated Windows client and a
+Linux service restart with persistent data have both been verified.
+
+Run the guided local demo from the project root in PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/demo_local_service.py
+```
+
+It starts a loopback API, demonstrates a cited document update and rollback,
+and presents a synthetic ticket draft for human review. The temporary SQLite
+workspace is removed when the demo exits.
+
+The [V4 service guide](docs/V4_SERVICE.md) covers authenticated HTTP endpoints, local startup, PostgreSQL and Redis, document imports, backup recovery and measured HTTP performance.
+
 The [V3 walkthrough and evaluation](docs/V3_MULTIMODAL.md) cover local
 cross-language search, PDF citations, screenshot diagnosis and page-image
 retrieval. For the interactive demo, choose **Document and screenshot search**

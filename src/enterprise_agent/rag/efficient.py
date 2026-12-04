@@ -1,5 +1,6 @@
 """Process-local, bounded caches for public manual excerpts."""
 
+from copy import copy
 import re
 from collections import OrderedDict
 from threading import RLock
@@ -38,7 +39,16 @@ class ManualService:
         self.always_rank = always_rank
         self.vectors = OrderedDict()
         self.hits = OrderedDict()
+        self.compacted = OrderedDict()
         self.lock = RLock()
+
+    def isolated_cache(self):
+        """Share the immutable index and model handles, with separate query history."""
+        scoped = copy(self)
+        scoped.hits = OrderedDict()
+        scoped.compacted = OrderedDict()
+        scoped.vectors = OrderedDict()
+        return scoped
 
     def vector(self, question):
         if question not in self.vectors:
@@ -75,9 +85,16 @@ class ManualService:
                 remember(self.hits, key, hits)
             self.hits.move_to_end(key)
             hits = self.hits[key]
-        passages = []
-        for hit in hits:
-            h = compress(question, hit) if compact else hit
-            passages.append({k: h[k] for k in ("doc_id", "start", "end", "text")} |
-                            {"url": self.docs[h["doc_id"]]["source_url"]})
+            compact_key = (key, question)
+            if compact and compact_key in self.compacted:
+                self.compacted.move_to_end(compact_key)
+                passages = [dict(p) for p in self.compacted[compact_key]]
+            else:
+                passages = []
+                for hit in hits:
+                    h = compress(question, hit) if compact else hit
+                    passages.append({k: h[k] for k in ("doc_id", "start", "end", "text")} |
+                                    {"url": self.docs[h["doc_id"]]["source_url"]})
+                if compact:
+                    remember(self.compacted, compact_key, [dict(p) for p in passages])
         return {"cache": cache, "route": route, "passages": passages, "provider_calls": 0}

@@ -1,5 +1,14 @@
 # Architecture decisions
 
+## V4 service boundary
+
+Keep the API inside the existing modular monolith. Provision one private ticket
+store per subject and share uploaded knowledge within a department. PostgreSQL
+and SQLite use the same draft checks and decision logic. Serialize concurrent
+approvals per owner. Publish document passages and vectors in one transaction
+on the shared host volume. Redis holds scoped, expiring manual excerpts.
+See the [V4 service guide](V4_SERVICE.md) for the supported deployment topology.
+
 ## V3 local inference and media evidence
 
 Use the official BAAI dense encoder with normalized CLS vectors and optionally

@@ -1,0 +1,54 @@
+services:
+  api:
+    build:
+      context: .
+      args:
+        SERVICE_EXTRAS: ${SERVICE_EXTRAS:-api,service}
+    init: true
+    environment:
+      SERVICE_IDENTITIES: ${SERVICE_IDENTITIES:?Configure service identities}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Configure a database password}
+      SERVICE_POSTGRES_DSN: host=postgres dbname=agent user=agent connect_timeout=3
+      SERVICE_REDIS_URL: redis://redis:6379/0
+      SERVICE_DATA_DIR: /var/lib/agent
+    volumes:
+      - knowledge:/var/lib/agent
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/ready', timeout=3).close()"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: agent
+      POSTGRES_USER: agent
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Configure a database password}
+    volumes:
+      - tickets:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "agent", "-d", "agent"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+volumes:
+  tickets:
+  knowledge:

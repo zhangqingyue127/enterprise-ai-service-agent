@@ -22,6 +22,10 @@ def test_cache_is_bounded_to_service_lifetime_and_sources(monkeypatch):
     assert service.search("Please show --short")["cache"] == "semantic" and enc.calls == 2
     assert service.search("Please show --SHORT")["cache"] == "miss"
     assert ManualService(enc).search("show --short")["cache"] == "miss"
+    cached = service.search("show --short")
+    cached["passages"][0]["text"] = "changed by caller"
+    assert service.search("show --short")["passages"][0]["text"] == "status"
+    assert service.isolated_cache().search("show --short")["cache"] == "miss"
     for i in range(65):
         service.search(f"item {i}")
-    assert len(service.hits) == 64 and service.search("show --short")["cache"] == "miss"
+    assert len(service.hits) == len(service.compacted) == 64 and service.search("show --short")["cache"] == "miss"

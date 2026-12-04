@@ -1,12 +1,15 @@
-"""Local single-user HTTP interface for read-only Git manual search."""
+"""Local manual lookup and versioned service desk API."""
 
 from contextlib import asynccontextmanager
 import os
 
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request
+from fastapi.security import HTTPAuthorizationCredentials
 from pydantic import Field, StringConstraints
 from typing import Annotated
 
+from enterprise_agent.service_api import configure, service_lifespan
+from enterprise_agent.service_auth import authenticate, bearer
 from enterprise_agent.llm import Contract
 from enterprise_agent.rag.efficient import ManualService
 
@@ -23,10 +26,12 @@ async def lifespan(app):
         encoder = BGEEncoder(ROOT / MODEL_DIR)
         ranker = PairRanker(ROOT / "data/models/m8-tinybert")
     app.state.manuals = ManualService(encoder, ranker, always_rank=mode == "quality")
-    yield
+    async with service_lifespan(app):
+        yield
 
 
-app = FastAPI(title="Git manual evidence", lifespan=lifespan)
+app = FastAPI(title="Enterprise Service Agent", version="1.0", lifespan=lifespan)
+configure(app)
 
 
 class Lookup(Contract):
@@ -40,5 +45,10 @@ def health(request: Request):
 
 
 @app.post("/manuals/search")
-def search(body: Lookup, request: Request):
-    return request.app.state.manuals.search(body.question, compact=body.compact)
+def search(body: Lookup, request: Request,
+           credential: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)]):
+    service = request.app.state.manuals
+    if request.app.state.identities:
+        actor = authenticate(request, credential)
+        service = request.app.state.private_manuals[actor.subject]
+    return service.search(body.question, compact=body.compact)
