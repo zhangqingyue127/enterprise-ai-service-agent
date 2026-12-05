@@ -6,6 +6,19 @@ response. Operators can look up incidents, run aggregates and review a ticket
 draft before it becomes a row in SQLite. Built as a personal AI application
 engineering project in Python with an English Streamlit interface.
 
+## Explore the four versions
+
+**[Open the interactive project showcase](https://zhangqingyue127.github.io/enterprise-ai-service-agent/)** to compare capabilities, measured results and trade-offs. This README documents the V1 baseline on `main`. Each later branch builds on the preceding version. Use the selected branch's guide for its setup and demo.
+
+| Version and source | Implemented scope | Evidence and walkthrough |
+| --- | --- | --- |
+| [V1 · Grounded service desk](https://github.com/zhangqingyue127/enterprise-ai-service-agent/tree/main) | Source-linked GitHub Docs answers, SQLite tickets and human approval for writes. | [V1 guide](https://github.com/zhangqingyue127/enterprise-ai-service-agent/blob/main/docs/PORTFOLIO.md) |
+| [V2 · Adaptive manual search](https://github.com/zhangqingyue127/enterprise-ai-service-agent/tree/codex/v2-adaptive-rag) | Parent–child retrieval over 105 Git manuals, selective reranking, extractive compression and a read-only FastAPI service. | [V2 guide](https://github.com/zhangqingyue127/enterprise-ai-service-agent/blob/codex/v2-adaptive-rag/docs/V2_EXPERIMENTS.md) |
+| [V3 · Multilingual & multimodal RAG](https://github.com/zhangqingyue127/enterprise-ai-service-agent/tree/codex/v3-multilingual-multimodal-rag) | English and Chinese retrieval, PDF region citations, screenshot OCR and page-image matching. | [V3 guide](https://github.com/zhangqingyue127/enterprise-ai-service-agent/blob/codex/v3-multilingual-multimodal-rag/docs/V3_MULTIMODAL.md) |
+| [V4 · Versioned service API](https://github.com/zhangqingyue127/enterprise-ai-service-agent/tree/codex/v4-service-deployment) | Authenticated FastAPI endpoints, department-scoped documents, durable imports, rollback and approval workflows. | [V4 guide](https://github.com/zhangqingyue127/enterprise-ai-service-agent/blob/codex/v4-service-deployment/docs/V4_SERVICE.md) |
+
+The showcase is a static GitHub Pages site. V4's API and HTTPS validation run locally. Retrieval denominators and workloads differ by version.
+
 **What the evaluation found.** On 13 new answerable questions, the top five
 hybrid passages supplied all required evidence on 12 questions. Dense search
 did so on 10. Both methods missed part of the SSH host-verification question.
